@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, "..");
 const pagesDir = path.join(root, "pages");
 const decoder = new TextDecoder("utf-8", { fatal: true });
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-const referenced = new Set([...app.matchAll(/loadPageTemplate\(["']([^"']+)["']\)/g)].map(match => match[1]));
+const referenced = new Set([...app.matchAll(/loadPageTemplate\(["']([^"']+)["'](?:\s*,\s*\{[^}]*\})?\)/g)].map(match => match[1]));
 const files = fs.readdirSync(pagesDir).filter(file => file.endsWith(".html"));
 const available = new Set(files.map(file => file.slice(0, -5)));
 const errors = [];

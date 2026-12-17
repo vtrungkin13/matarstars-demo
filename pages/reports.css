@@ -1,2 +1,7 @@
 /* Page-specific styles for reports. */
 
+
+
+/* Extracted page-specific styles */
+.report-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.report-controls .filter-field{min-width:170px}.report-chart{min-height:190px}
+@media(max-width:720px){.report-controls{align-items:stretch}.report-controls .filter-field{min-width:100%}}

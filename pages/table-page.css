@@ -1,2 +1,9 @@
 /* Page-specific styles for table-page. */
 
+
+
+/* Extracted page-specific styles */
+.search-wrap{position:relative}
+.search-wrap span{position:absolute;left:11px;top:8px;color:#9aa5b3}
+.clear-search{position:absolute;right:7px;top:5px;border:0;background:transparent;color:#9aa5b3;font-size:16px}
+.applied-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}

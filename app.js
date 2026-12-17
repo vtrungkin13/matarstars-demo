@@ -38,14 +38,16 @@ async function activatePageStylesheet(name, request) {
     link.media = "all";
     activePageStylesheet = link;
 }
-async function loadPageTemplate(name) {
-    const request = ++pageStylesheetRequest;
+async function loadPageTemplate(name, { activateStylesheet = true } = {}) {
     if (!pageTemplateCache.has(name)) {
         const response = await fetch(`./pages/${name}.html`);
-        if (!response.ok) throw new Error(`Không thể tải template ${name}: HTTP ${response.status}`);
+        if (!response.ok) throw new Error(`Kh\u00f4ng th\u1ec3 t\u1ea3i template ${name}: HTTP ${response.status}`);
         pageTemplateCache.set(name, await response.text());
     }
-    await activatePageStylesheet(name, request);
+    if (activateStylesheet) {
+        const request = ++pageStylesheetRequest;
+        await activatePageStylesheet(name, request);
+    }
     return pageTemplateCache.get(name);
 }
 Object.assign(labels, { inventory: "T\u1ed3n kho h\u00e0ng", stockin: "Nh\u1eadp kho h\u00e0ng", stockout: "Xu\u1ea5t kho h\u00e0ng", stockreport: "B\u00e1o c\u00e1o xu\u1ea5t nh\u1eadp kho" });
@@ -624,7 +626,7 @@ async function showTrackingDetail(o) {
     const steps = ["Tiếp nhận đơn", "Chờ điều phối", "Đã phân công lái xe", "Đang vận chuyển", "Giao hàng hoàn tất"];
     const current = o.status === "Chờ điều phối" ? 1 : 3;
     const stepMarkup = steps.map((step, index) => `<div class="timeline-step ${index <= current ? "complete" : ""}"><span class="timeline-dot">${index < current ? "✓" : index + 1}</span><div><b>${step}</b><small>${index < current ? "Đã hoàn tất" : index === current ? "Đang ở bước này" : "Chưa thực hiện"}</small></div></div>`).join("");
-    const template = await loadPageTemplate("tracking-detail");
+    const template = await loadPageTemplate("tracking-detail", { activateStylesheet: false });
     $("#trackingDetail").innerHTML = template.replace("{{orderId}}", o.id).replace("{{route}}", o.route).replace("{{customer}}", o.customer).replace("{{driver}}", o.driver)
         .replace("{{statusClass}}", statusClass(o.status)).replace("{{status}}", o.status).replace("{{steps}}", stepMarkup)
         .replace("{{date}}", o.date).replace("{{amount}}", money(o.amount)).replace("{{driverCode}}", `DEMO-${o.id.slice(-3)}`);
