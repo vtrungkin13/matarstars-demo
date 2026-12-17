@@ -77,7 +77,13 @@ const inventory = [
 ];
 let state = { page: "dashboard", search: "", status: "all", from: "", to: "", tripOrderCode: "all", tripStart: "", tripEnd: "", tripPageIndex: 0, sortKey: "id", sortDir: "desc", pageIndex: 0, pageSize: 5, collapsed: new Set(), mobile: false, onlineWizardStep: 0, onlineSelectedDrivers: [], onlineSelectedVehicle: "", onlineShowCar: false, subOrderCode: "Toàn Bộ", subOrderFrom: "", subOrderTo: "", subOrders: [], subOrderFormOpen: false };
 const initialPage = new URLSearchParams(window.location.search).get('page'); if (initialPage && labels[initialPage]) state.page = initialPage;
-const $ = s => document.querySelector(s);
+const $ = s => {
+    if (typeof s === "string" && s.startsWith("#")) {
+        const elementById = document.getElementById(s.slice(1));
+        if (elementById) return elementById;
+    }
+    return document.querySelector(s);
+};
 const money = n => new Intl.NumberFormat("vi-VN").format(n) + " ₫";
 function toast(message) { const old = $(".toast"); if (old) old.remove(); const el = document.createElement("div"); el.className = "toast"; el.textContent = message; document.body.append(el); setTimeout(() => el.remove(), 2300) }
 function renderNav() {
@@ -450,7 +456,7 @@ async function renderOnlineEntry() {
     }
     const backButton = step > 0 ? '<button type="button" class="btn" id="onlineBack">Quay lại</button>' : "";
     const nextButton = step < 2 ? '<button type="button" class="btn primary" id="onlineNext">Tiếp tục →</button>' : '<button type="submit" class="btn primary">＋ Tạo đơn</button>';
-    const orderPage = pageTemplate.replace("{{type}}", type).replace("{{baseInfo}}", baseInfo).replace("{{stepper}}", stepper).replace("{{stepContent}}", stepContent).replace("{{backButton}}", backButton).replace("{{nextButton}}", nextButton);
+    const orderPage = pageTemplate.replace("{{tabs}}", tabs).replace("{{type}}", type).replace("{{baseInfo}}", baseInfo).replace("{{stepper}}", stepper).replace("{{stepContent}}", stepContent).replace("{{backButton}}", backButton).replace("{{nextButton}}", nextButton);
     $("#content").innerHTML = heading("Nhập đơn online", "Chọn loại đơn cần nhập. Các đơn CTY, khách lẻ và cứu hộ dùng quy trình 3 bước như bản gốc.") + orderPage;
     document.querySelectorAll("[data-online-type]").forEach(button => button.onclick = () => {
         state.onlineOrderType = button.dataset.onlineType;
