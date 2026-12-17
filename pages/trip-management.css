@@ -1,0 +1,88 @@
+/* Trip management: order-type tabs and wide operational table */
+
+.trip-table-card .table-toolbar{align-items:center}.trip-table{min-width:1450px}.trip-table th,.trip-table td{padding:13px 15px}.trip-table th{white-space:normal;min-width:115px}.trip-table th:nth-child(7){min-width:180px}.trip-table th:nth-child(8),.trip-table th:nth-child(9),.trip-table th:nth-child(10){min-width:150px}
+
+/* Trip management filters */
+.trip-filter-bar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:0 0 14px}.trip-filter-bar .filter-field{min-width:155px}.trip-filter-bar .filter-field select,.trip-filter-bar .filter-field input{height:36px;min-width:155px;border:1px solid #dfe5ed;border-radius:7px;padding:0 10px;background:#fff;color:#45556a;font-size:12px}.trip-filter-error{color:#b42318;background:#fff1f0;border:1px solid #ffd0cc;border-radius:7px;padding:9px 12px;margin:-4px 0 12px;font-size:12px}@media(max-width:720px){.trip-filter-bar{align-items:stretch}.trip-filter-bar .filter-field{min-width:calc(50% - 8px);flex:1}.trip-filter-bar .filter-field select,.trip-filter-bar .filter-field input{width:100%;min-width:0}.trip-filter-bar .btn{justify-content:center;flex:1}}
+
+/* Keep the trip order list within the content width: no horizontal scrollbar */
+.trip-table-card .table-scroll{overflow-x:hidden;width:100%}
+.trip-table{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.trip-table th,.trip-table td{min-width:0!important;padding:10px 7px;font-size:10px;white-space:normal;overflow-wrap:anywhere;word-break:normal;vertical-align:top}
+.trip-table th{font-size:9px;line-height:1.35;letter-spacing:0;text-transform:none}
+.trip-table td{line-height:1.4}
+
+
+
+
+
+
+
+
+
+
+.trip-table th:nth-child(11),.trip-table td:nth-child(11){width:10%}
+@media(max-width:1100px){.trip-table th,.trip-table td{padding:8px 5px;font-size:9px}.trip-table th{font-size:8px}}
+@media(max-width:720px){.trip-table th,.trip-table td{padding:7px 4px;font-size:8px}.trip-table th{font-size:7px}.trip-table .primary-cell{overflow-wrap:anywhere}}
+/* Restored trip table, content width, sidebar and dashboard overrides */
+.trip-table-card .table-scroll{overflow-x:hidden;width:100%}
+.trip-table{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.trip-table th,.trip-table td{min-width:0!important;padding:10px 7px;font-size:10px;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.trip-table th{font-size:9px;line-height:1.35;letter-spacing:0;text-transform:none}.trip-table td{line-height:1.4}
+.trip-table th:nth-child(1),.trip-table td:nth-child(1){width:8%}.trip-table th:nth-child(2),.trip-table td:nth-child(2){width:8%}.trip-table th:nth-child(3),.trip-table td:nth-child(3){width:10%}.trip-table th:nth-child(4),.trip-table td:nth-child(4){width:8%}.trip-table th:nth-child(5),.trip-table td:nth-child(5){width:10%}.trip-table th:nth-child(6),.trip-table td:nth-child(6){width:7%}.trip-table th:nth-child(7),.trip-table td:nth-child(7){width:11%}.trip-table th:nth-child(8),.trip-table td:nth-child(8){width:9%}.trip-table th:nth-child(9),.trip-table td:nth-child(9){width:9%}.trip-table th:nth-child(10),.trip-table td:nth-child(10){width:10%}.trip-table th:nth-child(11),.trip-table td:nth-child(11){width:10%}
+@media(max-width:1100px){.trip-table th,.trip-table td{padding:8px 5px;font-size:9px}.trip-table th{font-size:8px}}@media(max-width:720px){.trip-table th,.trip-table td{padding:7px 4px;font-size:8px}.trip-table th{font-size:7px}}
+
+/* Trip management: fit the order list into the remaining viewport height */
+.main-area:has(.trip-table-card){height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.main-area:has(.trip-table-card)>.topbar,.main-area:has(.trip-table-card)>.footer{flex:0 0 auto}
+.main-area:has(.trip-table-card)>.content{display:flex;flex:1 1 0;flex-direction:column;width:100%;min-width:0;min-height:0;height:0;overflow:hidden;padding:16px 18px 12px;margin:0}
+.content:has(.trip-table-card)>.page-heading{flex:0 0 auto;margin-bottom:12px}
+.content:has(.trip-table-card)>.trip-order-tabs{flex:0 0 auto;margin-bottom:8px;padding-bottom:8px}
+.content:has(.trip-table-card)>.trip-filter-bar{flex:0 0 auto;margin-bottom:10px}
+.content:has(.trip-table-card)>.trip-filter-error{flex:0 0 auto}
+.content:has(.trip-table-card)>.trip-table-card{display:flex;flex:1 1 0;flex-direction:column;min-width:0;min-height:0;height:0;margin:0;overflow:hidden}
+.trip-table-card>.table-toolbar{flex:0 0 auto}
+.trip-table-card>.table-scroll{flex:1 1 0;min-height:0;height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.trip-table-card .trip-table thead{position:sticky;top:0;z-index:2}
+.trip-table-card>.trip-pagination{flex:0 0 auto;min-height:48px;padding:8px 14px;background:#fff}
+.trip-pagination .page-buttons{align-items:center}
+.trip-page-label{padding:0 8px;white-space:nowrap;color:#68788e;font-size:11px}
+.content:has(.trip-table-card)>.demo-note{flex:0 0 auto;margin-top:8px}
+@media(max-width:720px){.main-area:has(.trip-table-card)>.content{padding:12px 10px 10px}.content:has(.trip-table-card)>.page-heading{margin-bottom:9px}.content:has(.trip-table-card)>.trip-order-tabs{margin-bottom:6px;padding-bottom:6px}.content:has(.trip-table-card)>.trip-filter-bar{gap:8px;padding:10px;margin-bottom:8px}.content:has(.trip-table-card)>.demo-note{margin-top:6px}}
+
+/* Use the full remaining panel height for ten visible trip rows. */
+.trip-table-card>.table-scroll{flex:1 1 0;min-height:0;height:0;overflow:hidden}
+.trip-table-card .trip-table{height:auto;table-layout:fixed}
+.trip-table-card .trip-table thead{height:auto}
+.trip-table-card .trip-table tbody tr{height:auto}
+.trip-table-card .trip-table th,.trip-table-card .trip-table td{padding:5px 6px;line-height:1.2;vertical-align:middle}
+.trip-table-card .trip-table td{font-size:9px}
+.trip-table-card .trip-table th{font-size:8px;padding-top:9px;padding-bottom:9px}
+@media(max-width:1100px){.trip-table-card .trip-table th,.trip-table-card .trip-table td{padding:4px 4px;line-height:1.15}}
+@media(max-width:720px){.trip-table-card .trip-table th,.trip-table-card .trip-table td{padding:3px 3px;font-size:7px}.trip-table-card .trip-table th{font-size:7px}}
+
+/* Improve trip-table readability while preserving the card and 10-row page height. */
+.trip-table-card .trip-table{white-space:normal}
+.trip-table-card .trip-table th,.trip-table-card .trip-table td{padding:3px 4px;line-height:1.12;overflow-wrap:anywhere}
+.trip-table-card .trip-table td,.trip-table-card .trip-table th{font-size:11px}
+.trip-table-card .trip-table th{line-height:1.1}
+@media(max-width:1100px){.trip-table-card .trip-table td,.trip-table-card .trip-table th{font-size:11px}}
+@media(max-width:720px){.trip-table-card .trip-table th,.trip-table-card .trip-table td{padding:2px 3px;line-height:1.08;font-size:11px}}
+
+/* Size trip tabs and filters proportionally to the viewport height. */
+.content:has(.trip-table-card)>.trip-order-tabs{flex:0 0 6vh;height:6vh;min-height:0;box-sizing:border-box;align-items:center;padding:0 0 .5vh;margin:0 0 1vh;gap:.6vw}
+.content:has(.trip-table-card)>.trip-order-tabs .trip-order-tab{height:4.5vh;min-height:0;padding:0 1vw;gap:.8vw;align-items:center}
+.content:has(.trip-table-card)>.trip-filter-bar{flex:0 0 9vh;height:9vh;min-height:0;box-sizing:border-box;align-items:end;gap:.8vw;padding:1vh 1vw;margin:0 0 1vh}
+.content:has(.trip-table-card)>.trip-filter-bar .filter-field{min-width:0;gap:.5vh}
+.content:has(.trip-table-card)>.trip-filter-bar .filter-field select,.content:has(.trip-table-card)>.trip-filter-bar .filter-field input{height:4.2vh;min-height:0;min-width:0;padding:0 .7vw}
+.content:has(.trip-table-card)>.trip-filter-bar .btn{height:4.2vh;min-height:0;align-self:end;margin:0 0 0;padding:0 1vw;justify-content:center;line-height:1;white-space:nowrap}
+.content:has(.trip-table-card)>.trip-filter-error{flex:0 0 3vh;min-height:0;padding:.4vh .8vw;margin:0 0 .8vh;display:flex;align-items:center}
+@media(max-width:720px){.content:has(.trip-table-card)>.trip-order-tabs{flex-basis:6vh;height:6vh;margin-bottom:.8vh;padding:0}.content:has(.trip-table-card)>.trip-order-tabs .trip-order-tab{height:4.5vh;padding:0 2vw}.content:has(.trip-table-card)>.trip-filter-bar{flex-basis:15vh;height:15vh;gap:1vh 2vw;padding:1vh 2vw;margin-bottom:.8vh}.content:has(.trip-table-card)>.trip-filter-bar .filter-field{min-width:calc(50% - 2vw);flex:1}.content:has(.trip-table-card)>.trip-filter-bar .filter-field select,.content:has(.trip-table-card)>.trip-filter-bar .filter-field input{height:4.5vh;width:100%}.content:has(.trip-table-card)>.trip-filter-bar .btn{height:4.5vh;flex:1}.content:has(.trip-table-card)>.trip-filter-error{flex-basis:3.5vh}}
+
+/* Clearer table toolbar typography without changing table column sizing. */
+.trip-table-card>.table-toolbar{padding:7px 12px;min-height:48px;gap:12px}
+.trip-table-card>.table-toolbar h2{font-size:15px;line-height:1.25;margin:0}
+.trip-table-card>.table-toolbar .filter-count{font-size:11px;line-height:1.2}
+.trip-table-card>.table-toolbar .trip-search{height:34px;padding-top:5px;padding-bottom:5px;font-size:12px}
+
+.trip-pagination .pagination-left{gap:12px;font-size:11px}

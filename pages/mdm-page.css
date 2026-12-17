@@ -1,0 +1,51 @@
+/* Master-data module expansion (seven verified MatarStars sections). */
+.mdm-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr);gap:18px;align-items:start;margin-top:18px}
+.mdm-list-panel,.mdm-editor{min-width:0;padding:18px;border:1px solid var(--border,#e6eaf0);border-radius:14px;background:var(--surface,#fff)}
+.mdm-list-panel .panel-heading,.mdm-editor .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.mdm-list-panel .panel-heading h2,.mdm-editor .panel-heading h2,.mdm-subsection h3{margin:0;font-size:15px;font-weight:700}
+.mdm-list-panel .panel-heading p,.mdm-editor .panel-heading p,.mdm-subsection p{margin:5px 0 0;color:var(--muted,#697586);font-size:12px;line-height:1.5}
+
+.mdm-table-wrap{max-width:100%;overflow:auto}
+.mdm-table-wrap table{min-width:680px}
+.mdm-table-wrap th{white-space:nowrap}
+.mdm-footnote{margin:12px 0 0;color:var(--muted,#697586);font-size:11px;line-height:1.5}
+.mdm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.mdm-form .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mdm-form .field span{font-size:12px;font-weight:600;color:var(--text,#344054)}
+.mdm-form .field input{width:100%;min-height:39px;padding:8px 10px;border:1px solid var(--border,#dce2ea);border-radius:8px;background:#fff;color:inherit}
+.mdm-form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mdm-subsection{padding:14px 0;border-top:1px solid var(--border,#e8ebf0)}
+.mdm-subsection:first-of-type{border-top:0}
+.mdm-subsection h3{margin-bottom:7px}
+.mdm-empty{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:150px;padding:22px;text-align:center;color:var(--muted,#697586);border:1px dashed var(--border,#dce2ea);border-radius:10px}
+.mdm-empty b{color:var(--text,#344054)}
+.mdm-upload{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
+.mdm-upload input{max-width:100%;font-size:12px}
+.mdm-upload span{color:var(--muted,#697586);font-size:11px}
+.mdm-pick-list{display:grid;gap:7px;max-height:190px;overflow:auto;margin-top:10px}
+.mdm-pick-row{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--border,#e6eaf0);border-radius:8px;cursor:pointer}
+.mdm-pick-row span{display:grid;gap:3px;font-size:12px}
+.mdm-pick-row small{color:var(--muted,#697586)}
+.mdm-repeat-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(110px,1fr) minmax(110px,1fr) auto;gap:7px;margin:8px 0}
+.mdm-repeat-row input,.mdm-form .field select{width:100%;min-width:0;min-height:39px;padding:8px 10px;border:1px solid var(--border,#dce2ea);border-radius:8px;background:#fff;color:inherit}
+.mdm-repeat-row:has(input[name="modelList[]"]){grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:600px){.mdm-repeat-row{grid-template-columns:1fr 1fr}.mdm-repeat-row input:first-child{grid-column:1/-1}.mdm-repeat-row:has(input[name="modelList[]"]){grid-template-columns:minmax(0,1fr) auto}.mdm-repeat-row:has(input[name="modelList[]"]) input:first-child{grid-column:auto}}
+/* MDM create/edit forms open in a centered modal instead of a split panel. */
+.mdm-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mdm-modal-backdrop{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
+.mdm-modal-backdrop.is-open{display:flex}
+.mdm-modal{display:flex;flex-direction:column;width:min(760px,100%);max-height:min(88vh,900px);overflow:hidden;border:1px solid var(--border,#e5eaf1);border-radius:16px;background:var(--surface,#fff);box-shadow:0 24px 80px rgba(15,23,42,.24);animation:mdmModalIn .18s ease-out}
+.mdm-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px 24px;border-bottom:1px solid var(--border,#e8ebf0)}
+.mdm-modal-header h2{margin:0;font-size:18px;font-weight:750;color:var(--text,#182230)}
+.mdm-modal-header p{margin:6px 0 0;color:var(--muted,#697586);font-size:12px}
+.mdm-modal-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:0;border-radius:9px;background:var(--surface-muted,#f1f4f8);color:var(--text,#344054);font-size:25px;line-height:1;cursor:pointer}
+.mdm-modal-close:hover{background:#e6ebf2}
+.mdm-modal-body{overflow:auto;padding:20px 24px 24px}
+.mdm-modal-body .mdm-subsection:first-child{padding-top:0;border-top:0}
+.mdm-modal-body .mdm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mdm-modal-body .mdm-pick-list{max-height:220px}
+body.mdm-modal-open{overflow:hidden}
+@keyframes mdmModalIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.mdm-modal-backdrop{align-items:flex-end;padding:0}.mdm-modal{width:100%;max-height:92dvh;border-radius:16px 16px 0 0}.mdm-modal-header{padding:17px 18px}.mdm-modal-body{padding:16px 18px 22px}.mdm-modal-body .mdm-form-grid{grid-template-columns:1fr}.mdm-toolbar{width:100%}.mdm-toolbar .mdm-search{flex:1;min-width:130px}}
+@media(max-width:1100px){.mdm-layout{grid-template-columns:1fr}.mdm-editor{order:2}}
+@media(max-width:600px){.mdm-list-panel,.mdm-editor{padding:13px}.mdm-form-grid{grid-template-columns:1fr}.mdm-list-panel .panel-heading{align-items:flex-start;flex-direction:column}.mdm-search{width:100%}}

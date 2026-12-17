@@ -9,12 +9,43 @@ const navGroups = [
 ];
 const labels = { dashboard: "Tổng quan", orders: "Quản lý chuyến đi", online: "Nhập đơn online", upload: "Upload & gán đơn hàng", tracking: "Theo dõi đơn hàng & lái xe", "input-system": "Hệ thống nhập liệu Excel", "mdm-drivers": "Lái xe", vehicles: "Phương tiện", "mdm-retail": "Khách lẻ thường xuyên", "mdm-routes": "Cung đường", customers: "Khách hàng", "mdm-subcontractors": "Thầu phụ", "mdm-quotes": "Báo giá", reports: "Báo cáo doanh thu", debt: "Báo cáo công nợ", maintenance: "Bảo dưỡng sửa chữa", "maintenance-report": "Báo cáo bảo dưỡng sửa chữa", inventory: "Tồn kho", stockin: "Nhập kho", stockout: "Xuất kho" };
 const pageTemplateCache = new Map();
+const pageStylesheetCache = new Map();
+let activePageStylesheet = null;
+let pageStylesheetRequest = 0;
+async function activatePageStylesheet(name, request) {
+    let stylesheetPromise = pageStylesheetCache.get(name);
+    if (!stylesheetPromise) {
+        stylesheetPromise = new Promise((resolve, reject) => {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = `./pages/${name}.css`;
+            link.dataset.pageStylesheet = name;
+            link.media = "not all";
+            link.onload = () => resolve(link);
+            link.onerror = () => {
+                pageStylesheetCache.delete(name);
+                link.remove();
+                reject(new Error(`Không thể tải stylesheet ${name}.css`));
+            };
+            document.head.append(link);
+        });
+        pageStylesheetCache.set(name, stylesheetPromise);
+    }
+
+    const link = await stylesheetPromise;
+    if (request !== pageStylesheetRequest) return;
+    if (activePageStylesheet && activePageStylesheet !== link) activePageStylesheet.media = "not all";
+    link.media = "all";
+    activePageStylesheet = link;
+}
 async function loadPageTemplate(name) {
+    const request = ++pageStylesheetRequest;
     if (!pageTemplateCache.has(name)) {
         const response = await fetch(`./pages/${name}.html`);
         if (!response.ok) throw new Error(`Không thể tải template ${name}: HTTP ${response.status}`);
         pageTemplateCache.set(name, await response.text());
     }
+    await activatePageStylesheet(name, request);
     return pageTemplateCache.get(name);
 }
 Object.assign(labels, { inventory: "T\u1ed3n kho h\u00e0ng", stockin: "Nh\u1eadp kho h\u00e0ng", stockout: "Xu\u1ea5t kho h\u00e0ng", stockreport: "B\u00e1o c\u00e1o xu\u1ea5t nh\u1eadp kho" });
