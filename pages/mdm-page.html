@@ -1,0 +1,11 @@
+<section class="panel mdm-list-panel">
+  <div class="panel-heading"><div><h2>Danh sách</h2><p>{{rowCount}} bản ghi mock · không phải số liệu production</p></div><div class="mdm-toolbar"><input class="mdm-search" id="mdmTìm kiếm" placeholder="Tìm kiếm..."></div></div>
+  {{table}}
+  <p class="mdm-footnote">Tìm kiếm và thao tác chỉ ảnh hưởng dữ liệu mock trong phiên demo.</p>
+</section>
+<div class="mdm-modal-backdrop" id="mdmModal" aria-hidden="true">
+  <section class="mdm-modal" role="dialog" aria-modal="true" aria-labelledby="mdmModalTitle">
+    <header class="mdm-modal-header"><div><h2 id="mdmModalTitle">{{modalTitle}}</h2><p>Các trường có dấu * được đánh dấu required theo giao diện khảo sát.</p></div><button class="mdm-modal-close" id="closeMdmModal" type="button" aria-label="Đóng">×</button></header>
+    <div class="mdm-modal-body">{{modalContent}}</div>
+  </section>
+</div>

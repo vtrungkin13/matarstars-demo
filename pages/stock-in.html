@@ -1,0 +1,19 @@
+<section class="panel">
+  <div class="panel-head"><div><h2 class="panel-title">Danh sách nhập kho</h2><p class="panel-subtitle">{{recordCount}} phiếu nhập mẫu</p></div><input class="mdm-search" id="stockInSearch" placeholder="Tìm kiếm phiếu nhập"></div>
+  <div class="table-scroll"><table><thead><tr><th>Thao tác</th>{{columns}}</tr></thead><tbody id="stockInTable">{{rows}}</tbody></table></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><h2 class="panel-title">{{formTitle}}</h2><p class="panel-subtitle">Các trường có dấu * là bắt buộc trên giao diện gốc.</p></div></div>
+  <form id="stockInForm" class="online-entry-form"><div class="online-entry-grid">
+    <label class="online-entry-field"><span>Mã vật tư *</span><input name="code" value="{{code}}" required></label>
+    <label class="online-entry-field"><span>Tên vật tư *</span><input name="name" value="{{name}}" required></label>
+    <label class="online-entry-field"><span>Số lượng *</span><input name="quantity" type="number" min="1" step="any" value="{{quantity}}" required></label>
+    <label class="online-entry-field"><span>Nhà cung cấp *</span><input name="supplier" value="{{supplier}}" required></label>
+    <label class="online-entry-field"><span>Người nhập hàng *</span><input name="receiver" value="{{receiver}}" required></label>
+    <label class="online-entry-field"><span>Ngày nhập kho *</span><input name="date" type="date" value="{{date}}" required></label>
+    <label class="online-entry-field"><span>Giá tiền *</span><input name="price" type="number" min="0" step="any" value="{{price}}" required></label>
+    <label class="online-entry-field"><span>VAT (%) *</span><input name="vat" type="number" min="0" step="any" value="{{vat}}" required></label>
+    <label class="online-entry-field online-entry-wide"><span>Ghi chú *</span><textarea name="note" rows="2" required>{{note}}</textarea></label>
+  </div><div class="online-entry-actions"><button class="btn primary" type="submit">{{submitLabel}}</button><button class="btn" type="reset" id="stockInReset">LÀM MỚI</button></div></form>
+</section>
+<div class="demo-note">Dữ liệu hoàn toàn giả lập. Thêm, sửa và xóa chỉ tác động đến bộ nhớ demo. Không gọi API production. Quy tắc định giá và cách hệ thống gốc cập nhật tồn kho chưa được xác minh.</div>

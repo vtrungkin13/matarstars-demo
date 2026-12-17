@@ -1,0 +1,32 @@
+<section class="panel">
+  <div class="panel-head">
+    <div><h2 class="panel-title">Danh sách bảo dưỡng sửa chữa</h2><p class="panel-subtitle"><span id="maintenanceCount"></span> bản ghi mẫu</p></div>
+    <input class="mdm-search" id="maintenanceTìm kiếm" placeholder="Tìm kiếm">
+  </div>
+  <div class="table-scroll"><table class="maintenance-wide-table"><thead><tr id="maintenanceHeaders"></tr></thead><tbody id="maintenanceRows"></tbody></table></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><h2 class="panel-title">Tạo mới phiếu bảo dưỡng</h2><p class="panel-subtitle">Dấu * là trường bắt buộc theo giao diện nguồn đã quan sát.</p></div></div>
+  <form id="maintenanceForm" class="online-entry-form">
+    <div class="online-entry-grid">
+      <label class="online-entry-field"><span>Ngày *</span><input name="date" type="date" required></label>
+      <label class="online-entry-field"><span>Mã đầu kéo *</span><input name="tractor" list="maintenanceVehicles" required><datalist id="maintenanceVehicles"></datalist></label>
+      <label class="online-entry-field"><span>Nơi sửa chữa *</span><input name="repairShop" required></label>
+      <label class="online-entry-field"><span>Nhà cung cấp *</span><input name="Nhà cung cấp" required></label>
+      <label class="online-entry-field"><span>Tổng số KM sử dụng *</span><input name="totalKm" type="number" min="0" required></label>
+      <label class="online-entry-field"><span>Ngày thu hồi / thay thế *</span><input name="recall" type="date" required></label>
+      <label class="online-entry-field"><span>Mục đích</span><select name="purpose"><option>Bảo dưỡng</option><option>Sửa chữa</option><option>Thay thế</option></select></label>
+      <label class="online-entry-field"><span>Tên vật tư *</span><input name="item" required></label>
+      <label class="online-entry-field"><span>Mã số vật tư *</span><input name="itemCode" required></label>
+      <label class="online-entry-field"><span>Số KM *</span><input name="km" type="number" min="0" required></label>
+      <label class="online-entry-field"><span>Số lượng *</span><input name="quantity" type="number" min="0" step="any" required></label>
+      <label class="online-entry-field"><span>Đơn giá *</span><input name="price" type="number" min="0" step="any" id="maintenancePrice" required></label>
+      <label class="online-entry-field"><span>VAT (%) *</span><input name="vat" type="number" min="0" step="any" id="maintenanceVat" required></label>
+      <label class="online-entry-field"><span>Thành tiền (tạm tính)</span><input id="maintenanceTotal" value="0" readonly></label>
+      <label class="online-entry-field online-entry-wide"><span>Nội dung *</span><textarea name="content" rows="2" required></textarea></label>
+      <label class="online-entry-field online-entry-wide"><span>Ghi chú vật tư *</span><textarea name="note" rows="2" required></textarea></label>
+    </div>
+    <div class="online-entry-actions"><button class="btn primary" type="submit">TẠO PHIẾU</button><button class="btn" type="reset">ĐẶT LẠI</button></div>
+  </form>
+</section>
+<div class="demo-note">Đây là demo cục bộ. Thao tác tạo và xóa chỉ thay đổi dữ liệu mẫu trong trình duyệt, không gửi dữ liệu lên website gốc. Giao diện nguồn có một cột Mục đích bị lặp; bản demo giữ lại dấu vết này và không khẳng định đó là thiết kế dữ liệu chủ đích.</div>

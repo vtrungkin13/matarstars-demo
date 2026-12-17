@@ -1,0 +1,11 @@
+<div class="trip-order-tabs online-order-tabs" role="tablist" aria-label="Loại đơn nhập online">{{tabs}}</div>
+<section class="panel online-entry-card">
+  <div class="panel-head"><div><h2 class="panel-title">Tạo {{type}}</h2><p class="panel-subtitle">Mã đơn được khởi tạo sẵn; loại khách hàng và mục đích được xác định theo loại đơn.</p></div><span class="demo-pill">DEMO</span></div>
+  {{baseInfo}}
+  {{stepper}}
+  <form id="onlineOrderForm" class="online-entry-form">
+    {{stepContent}}
+    <div class="online-entry-actions">{{backButton}}{{nextButton}}</div>
+  </form>
+</section>
+<div class="demo-note">Cấu trúc 3 bước, giới hạn tối đa 3 lái xe, mã ID đơn hàng, loại khách hàng và mục đích đơn hàng được đối chiếu từ SRS/screenshot gốc. Các trường chi tiết ở bước 3 được dựng theo các cột dữ liệu đơn hàng và ngữ cảnh từng loại; chưa xác minh đầy đủ với form gốc vì bước này chưa được mở trong khảo sát. Dữ liệu chỉ lưu tạm trong demo.</div>

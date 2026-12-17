@@ -1,0 +1,27 @@
+<div class="kpi-grid">
+    <article class="kpi-card"><span>Mã vật tư</span><strong>{{itemCount}}</strong><small>Danh mục demo</small></article>
+    <article class="kpi-card"><span>Tổng số lượng tồn</span><strong>{{totalQty}}</strong><small>Tổng số lượng theo đơn
+            vị vật tư</small></article>
+    <article class="kpi-card"><span>Mã hàng còn chú ý</span><strong>{{lowQty}}</strong><small>Ngưỡng cảnh báo chỉ là giả
+            định demo</small></article>
+</div>
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2 class="panel-title">Tồn kho hàng</h2>
+            <p class="panel-subtitle">{{itemCount}} mã vật tư - số lượng được tính từ dữ liệu nhập trừ dữ liệu xuất mock
+            </p>
+        </div><input class="mdm-search" id="stockBalanceSearch" placeholder="Tìm mã hoặc tên vật tư">
+    </div>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>{{columns}}</tr>
+            </thead>
+            <tbody id="stockBalanceRows">{{rows}}</tbody>
+        </table>
+    </div>
+</section>
+<div class="demo-note">Bảng production quan sát được có các cột ID, Mã vật tư, Tên vật tư, Số lượng, Nhà cung cấp, Người
+    nhập hàng, Ngày nhập kho, Ghi chú, Giá tiền và VAT. Demo tính tồn theo công thức nhập - xuất để dữ liệu mẫu nhất
+    quán; cách tính tồn và định giá trên production chưa được xác minh.</div>

@@ -1,0 +1,12 @@
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top">Đang vận chuyển</div><div class="stat-value">{{inTransitCount}}</div><div class="stat-foot">Chuyến đang có tài xế</div></div>
+  <div class="stat-card"><div class="stat-top">Chờ điều phối</div><div class="stat-value">{{waitingCount}}</div><div class="stat-foot">Cần phân công phương tiện</div></div>
+  <div class="stat-card"><div class="stat-top">Hoàn thành hôm nay</div><div class="stat-value">1</div><div class="stat-foot">Số liệu minh họa</div></div>
+  <div class="stat-card"><div class="stat-top">Cần chú ý</div><div class="stat-value">2</div><div class="stat-foot">Mốc tiến độ giả lập</div></div>
+</div>
+<div class="panel">
+  <div class="panel-head"><div><h2 class="panel-title">Danh sách chuyến cần theo dõi</h2><p class="panel-subtitle">Chọn một chuyến để xem dòng thời gian trạng thái.</p></div><select class="filter-control" id="trackingStatus"><option value="all">Tất cả</option><option>Đang thực hiện</option><option>Chờ điều phối</option></select></div>
+  <div class="table-scroll"><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tuyến đường</th><th>Lái xe</th><th>Ngày</th><th>Trạng thái</th><th></th></tr></thead><tbody id="trackingRows"></tbody></table></div>
+</div>
+<div class="panel" id="trackingDetail"><h2 class="panel-title">Tiến độ chuyến</h2><p class="panel-subtitle">Chọn một dòng ở bảng phía trên để xem chi tiết.</p></div>
+<div class="demo-note">Vị trí GPS, thời gian và mốc hành trình đều là dữ liệu mô phỏng; không kết nối thiết bị hoặc tài xế thật.</div>

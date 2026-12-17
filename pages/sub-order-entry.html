@@ -1,0 +1,17 @@
+<section class="panel sub-order-filter">
+  <div class="panel-head"><div><h2 class="panel-title">Lọc Đơn Hàng Tổng</h2><p class="panel-subtitle">Tìm đơn hàng tổng theo trạng thái, loại đơn và khoảng ngày.</p></div><span class="demo-pill">DEMO</span></div>
+  <div class="sub-order-filter-grid">
+    <label class="online-entry-field"><span>Trạng thái</span><select id="subOrderStatus"><option>Chưa Có</option><option>Toàn Bộ</option></select></label>
+    <label class="online-entry-field"><span>Chọn loại đơn</span><select id="subOrderCode">{{codeOptions}}</select></label>
+    <label class="online-entry-field"><span>start_date</span><input type="date" id="subOrderFrom" value="{{from}}"></label>
+    <label class="online-entry-field"><span>end_date</span><input type="date" id="subOrderTo" value="{{to}}"></label>
+    <button class="btn primary" id="filterSubOrders">LỌC</button>
+  </div>
+</section>
+<section class="panel sub-order-list">
+  <div class="panel-head"><div><h2 class="panel-title">Danh Sách Đơn Phụ</h2><p class="panel-subtitle">Các cột được giữ theo bảng quan sát ở màn hình gốc.</p></div><button class="btn primary" id="addSubOrder">＋ Thêm Đơn Phụ</button></div>
+  {{form}}
+  <div class="table-toolbar"><span>{{visibleCount}} đơn phụ mẫu</span><input class="trip-search" id="subOrderTìm kiếm" placeholder="Tìm kiếm đơn phụ..."></div>
+  <div class="table-scroll"><table><thead><tr><th>Mã Đơn Hàng</th><th>Biển số xe</th><th>Khách hàng</th><th>Tên khách hàng</th><th>Mã lệnh</th><th>Ngày dự kiến lấy hàng</th><th>Nơi lấy hàng</th><th>Nơi trả hàng</th><th>Cung đường</th><th>Loại khách hàng</th></tr></thead><tbody id="subOrderRows">{{visibleRows}}</tbody></table></div>
+</section>
+<div class="demo-note">Bộ lọc ngày, loại đơn, Tìm kiếm và các cột bảng được đối chiếu với màn hình TaoDonPhu. Biểu mẫu thêm đơn phụ là bản dựng theo các cột quan sát; quy tắc liên kết và bắt buộc cần xác minh thêm.</div>

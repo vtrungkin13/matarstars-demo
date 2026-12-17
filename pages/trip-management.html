@@ -1,0 +1,13 @@
+<div class="trip-order-tabs" role="tablist" aria-label="Loại đơn hàng">{{tabs}}</div>
+<div class="trip-filter-bar">
+  <div class="filter-field"><label for="tripOrderCode">Loại đơn</label><select id="tripOrderCode">{{codeOptions}}</select></div>
+  <div class="filter-field"><label for="tripStart">Từ ngày</label><input type="date" id="tripStart" value="{{startDate}}"></div>
+  <div class="filter-field"><label for="tripEnd">Đến ngày</label><input type="date" id="tripEnd" value="{{endDate}}"></div>
+  <button class="btn primary" id="applyTripFilters">Lọc dữ liệu</button><button class="btn" id="resetTripFilters">Đặt lại</button>
+</div>
+{{filterError}}
+<div class="table-card trip-table-card">
+  <div class="table-toolbar"><div class="table-toolbar-left"><h2>Danh sách {{typeLabel}}</h2><span class="filter-count">{{resultCount}} kết quả</span></div><input class="search-input trip-search" id="tripSearch" placeholder="Tìm mã đơn, khách hàng, biển số xe..." value="{{searchValue}}"></div>
+  <div class="table-scroll"><table class="trip-table"><thead><tr>{{headers}}</tr></thead><tbody>{{rows}}</tbody></table></div>
+  <div class="pagination trip-pagination"><div class="pagination-left"><span>5 dòng / trang</span><span>{{paginationRange}}</span></div><div class="page-buttons"><button id="tripFirstPage" aria-label="Trang đầu" {{firstDisabled}}>«</button><button id="tripPrevPage" aria-label="Trang trước" {{prevDisabled}}>‹</button><span class="trip-page-label">Trang {{currentPage}}/{{pageCount}}</span><button id="tripNextPage" aria-label="Trang sau" {{nextDisabled}}>›</button><button id="tripLastPage" aria-label="Trang cuối" {{lastDisabled}}>»</button></div></div>
+</div>

@@ -1,0 +1,8 @@
+<div class="table-card">
+  {{filterBar}}
+  <div class="table-toolbar"><div class="table-toolbar-left"><h2>{{title}}</h2><span class="filter-count" id="resultCount"></span></div><div class="table-toolbar-left"><div class="search-wrap"><span>⌕</span><input class="search-input" id="tableTìm kiếm" placeholder="{{searchPlaceholder}}" value="{{searchValue}}" aria-label="Tìm kiếm trong bảng"><button class="clear-search" id="clearTìm kiếm" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm">×</button></div>{{quickStatus}}</div></div>
+  <div class="applied-chips" id="appliedChips"></div>
+  <div class="table-scroll"><table><thead><tr>{{columns}}</tr></thead><tbody id="tableBody"></tbody></table></div>
+  <div class="pagination"><div class="pagination-left"><span>Hiển thị</span><select id="pageSize"><option {{size5}}>5</option><option {{size10}}>10</option><option {{size20}}>20</option></select><span>dòng / trang</span><span id="pageSummary"></span></div><div class="page-buttons"><button id="firstPage" aria-label="Trang đầu">«</button><button id="prevPage" aria-label="Trang trước">‹</button><span id="pageNumbers"></span><button id="nextPage" aria-label="Trang sau">›</button><button id="lastPage" aria-label="Trang cuối">»</button></div></div>
+</div>
+<div class="demo-note">Đây là dữ liệu giả lập. Các nút nghiệp vụ chỉ hiển thị thông báo demo, không gọi API và không lưu dữ liệu thật.</div>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb"><title>MatarStars — Frontend Demo</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <div class="brand"><button class="brand-home" id="brandHome" type="button" title="Trở về Dashboard" aria-label="Trở về Dashboard"><span class="brand-mark">M</span><span class="brand-name">Vận tải Minh Đức</span></button><button class="icon-btn mobile-close" id="closeSidebar" aria-label="Đóng menu">×</button></div>
+    <div class="side-scroll" id="sideNav"></div>
+    <div class="sidebar-foot"><span class="avatar small">PA</span><span><b>PAIA Demo</b><small>Frontend prototype</small></span></div>
+  </aside>
+  <div class="sidebar-scrim" id="scrim"></div>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="true">☰</button>
+      <div class="crumb"><span>Workspace</span><span class="crumb-sep">/</span><b id="crumbCurrent">Tổng quan</b></div>
+      <div class="top-actions">
+        <span class="demo-pill"><i></i> DEMO · DỮ LIỆU MẪU</span>
+        <button class="icon-btn notification" aria-label="Thông báo">♧<em></em></button>
+        <div class="profile-wrap">
+          <button class="profile-trigger" id="profileTrigger" aria-haspopup="menu" aria-expanded="false">
+            <span class="avatar">AD</span><span class="profile-copy"><b>Admin Demo</b><small>Quản trị viên</small></span><span class="chevron">⌄</span>
+          </button>
+          <div class="profile-menu" id="profileMenu" role="menu" hidden>
+            <div class="profile-menu-head"><b>Admin Demo</b><small>demo@matarstars.local</small></div>
+            <button role="menuitem">Thông tin tài khoản</button><button role="menuitem">Cài đặt giao diện</button><div class="menu-divider"></div><button role="menuitem">Đăng xuất demo</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="content" id="content" tabindex="-1"></section>
+    <footer class="footer"><span>© 2026 MatarStars · Frontend concept</span><span>Chỉ sử dụng dữ liệu giả lập</span></footer>
+  </main>
+</div>
+<script src="./app.js"></script>
+</body></html>

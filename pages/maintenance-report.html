@@ -1,0 +1,18 @@
+<datalist id="reportVehicles">{{vehicleOptions}}</datalist>
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title">Danh sách bảo dưỡng sửa chữa</h2>
+      <p class="panel-subtitle">Bảng báo cáo sử dụng các trường đã quan sát trên giao diện nguồn.</p>
+    </div>
+    <input class="mdm-search" id="maintenanceReportSearch" placeholder="Tìm kiếm">
+  </div>
+  <div class="table-scroll">
+    <table class="maintenance-wide-table">
+      <thead><tr>{{tableHeaders}}</tr></thead>
+      <tbody id="maintenanceReportRows"></tbody>
+    </table>
+  </div>
+</section>
+{{reportCards}}
+<div class="demo-note">Trang gốc hiển thị bốn tùy chọn xuất báo cáo Excel và các trường ngày bắt buộc. Demo chỉ tạo tệp CSV cục bộ từ dữ liệu mẫu. Bố cục workbook, tên tệp, payload và cách lọc phía máy chủ chưa được xác minh.</div>

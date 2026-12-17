@@ -1,0 +1,21 @@
+# Local backups
+*.bak
+*.pre-encoding-refactor.bak
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

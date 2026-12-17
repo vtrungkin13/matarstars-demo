@@ -1,0 +1,17 @@
+<div class="panel report-controls">
+  <div class="filter-field"><label>Từ ngày</label><input type="date" id="reportFrom" value="2026-12-01"></div>
+  <div class="filter-field"><label>Đến ngày</label><input type="date" id="reportTo" value="2026-12-13"></div>
+  <button class="btn primary" id="runReport">Cập nhật báo cáo</button><button class="btn" id="resetReport">Mặc định</button>
+</div>
+<div class="stats-grid" id="reportStats">
+  <div class="stat-card"><div class="stat-top">{{totalTitle}}</div><div class="stat-value">{{totalValue}}</div><div class="stat-foot">Trong kỳ đang chọn</div></div>
+  <div class="stat-card"><div class="stat-top">Số đơn</div><div class="stat-value">{{orderCount}}</div><div class="stat-foot">Bản ghi mẫu</div></div>
+  <div class="stat-card"><div class="stat-top">{{thirdTitle}}</div><div class="stat-value">{{thirdValue}}</div><div class="stat-foot">Giá trị minh họa</div></div>
+  <div class="stat-card"><div class="stat-top">{{fourthTitle}}</div><div class="stat-value">{{fourthValue}}</div><div class="stat-foot">Không phản ánh số liệu thực</div></div>
+</div>
+<div class="panel">
+  <div class="panel-head"><div><h2 class="panel-title">Xu hướng {{trendTitle}}</h2><p class="panel-subtitle">Biểu đồ theo tháng · dữ liệu minh họa</p></div><span class="demo-pill">DEMO</span></div>
+  <div class="chart report-chart">{{chartBars}}</div>
+</div>
+<div class="panel"><h2 class="panel-title">Chi tiết theo đơn hàng</h2><div class="table-scroll"><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày</th><th>Giá trị</th><th>Trạng thái</th></tr></thead><tbody>{{tableRows}}</tbody></table></div></div>
+<div class="demo-note">Báo cáo chỉ tính trên tập dữ liệu mẫu cục bộ. Nút cập nhật kỳ chỉ mô phỏng thao tác lọc, không xuất file hay truy vấn hệ thống thật.</div>
