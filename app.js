@@ -144,7 +144,7 @@ async function dashboard() {
     const dots = key => shown.map((d, i) => `<circle cx="${x(i)}" cy="${y(d[key])}" r="3" fill="#fff" stroke="${key === "a" ? "#45a9df" : key === "b" ? "#f27d79" : "#31b96b"}" stroke-width="2"/>`).join("");
     const paths = `<path d="${path("a")}" fill="none" stroke="#45a9df" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${path("b")}" fill="none" stroke="#f27d79" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/><path d="${path("c")}" fill="none" stroke="#31b96b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
     const rangeSelect = `<select class="filter-control" id="chartRange"><option value="6" ${count === 6 ? "selected" : ""}>6 tháng gần nhất</option><option value="12" ${count === 12 ? "selected" : ""}>12 tháng gần nhất</option></select>`;
-    const template = await loadPageTemplate("dashboard");
+    const template = await loadPageTemplate("overview/dashboard");
     const page = template.replace("{{rangeSelect}}", rangeSelect).replace("{{grid}}", grid).replace("{{paths}}", paths).replace("{{dots}}", dots("a") + dots("b") + dots("c")).replace("{{labels}}", labels);
     return heading("Tổng quan", "Theo dõi nhanh hoạt động vận tải và vận hành hệ thống.") + page;
 }
@@ -154,7 +154,7 @@ async function tablePage({ title, subtitle, rows, columns, statusOptions = [], f
     const filterBar = filters ? `<div class="filter-bar"><div class="filter-field"><label>Từ ngày</label><input type="date" id="filterFrom" value="${state.from}"></div><div class="filter-field"><label>Đến ngày</label><input type="date" id="filterTo" value="${state.to}"></div><div class="filter-field"><label>Trạng thái</label><select id="filterStatus"><option value="all">Tất cả trạng thái</option>${statusOptions.map(status => `<option ${state.status === status ? "selected" : ""}>${status}</option>`).join("")}</select></div><button class="btn primary" id="applyFilters">Lọc dữ liệu</button><button class="btn" id="clearFilters">Đặt lại</button></div>` : "";
     const quickStatus = statusOptions.length && !filters ? `<select class="filter-control" id="quickStatus"><option value="all">Tất cả trạng thái</option>${statusOptions.map(status => `<option value="${status}" ${state.status === status ? "selected" : ""}>${status}</option>`).join("")}</select>` : "";
     const columnHeaders = columns.map(column => `<th><button data-sort="${column.key}">${column.label}<span>${state.sortKey === column.key ? (state.sortDir === "asc" ? "↑" : "↓") : "↕"}</span></button></th>`).join("") + "<th>Thao tác</th>";
-    const template = await loadPageTemplate("table-page");
+    const template = await loadPageTemplate("catalog/table-page");
     const page = template.replace("{{filterBar}}", filterBar).replace("{{title}}", title).replace("{{searchPlaceholder}}", searchPlaceholder)
         .replace("{{searchValue}}", escapeHtml(state.search)).replace("{{quickStatus}}", quickStatus).replace("{{columns}}", columnHeaders)
         .replace("{{size5}}", state.pageSize === 5 ? "selected" : "").replace("{{size10}}", state.pageSize === 10 ? "selected" : "").replace("{{size20}}", state.pageSize === 20 ? "selected" : "");
@@ -208,7 +208,7 @@ async function renderMdmPage(page){
  if(page==="customers")extra=`<div class="mdm-subsection"><h3>Thông tin list model xe</h3><p>Có thể nhập nhiều tên list trong demo. Quan hệ dữ liệu thực tế chưa được xác minh.</p></div>`;
  if(isQuote)extra=`<div class="mdm-subsection"><h3>1. Upload báo giá</h3><div class="mdm-upload"><input id="quoteFile" type="file" accept=".xlsx,.xls,.csv,.pdf"><button type="button" class="btn" id="quoteUpload">Upload</button><span id="quoteFileName">Chưa chọn tệp</span></div><p class="muted">Chỉ chọn tệp ở frontend, không upload máy chủ.</p></div><div class="mdm-subsection"><h3>2. Chọn khách hàng / list model xe</h3><input class="mdm-search" id="quoteTìm kiếm" placeholder="Tìm khách hàng"><div class="mdm-pick-list">${mdmData.customers.map((r,i)=>`<label class="mdm-pick-row"><input type="checkbox" name="quoteCustomer" value="${i}"><span><b>${mdmSafe(r.customer)}</b><small>${mdmSafe(r.lists)}</small></span></label>`).join("")}</div></div><div class="mdm-subsection"><h3>3. Giá và cung đường</h3><form id="quoteForm" class="mdm-form"><div class="mdm-form-grid"><label class="field"><span>Giá Tiền *</span><input name="price" type="number" min="0" required></label><label class="field"><span>Mã Cung Đường *</span><input name="route" required></label></div><div class="mdm-form-actions"><button class="btn btn-primary">Tạo báo giá demo</button><button class="btn" type="button" id="quoteExport">Export báo giá</button></div></form><p class="muted">Không suy diễn công thức giá hoặc quan hệ nghiệp vụ chưa được xác minh.</p></div>`;
  const modalContent=isQuote?extra:`${extra}${form}`;
- const template=await loadPageTemplate("mdm-page");
+ const template=await loadPageTemplate("catalog/mdm-page");
  const pageHtml=template.replace("{{rowCount}}",String(rows.length)).replace("{{table}}",table).replace("{{modalTitle}}",`${isQuote?"Lập báo giá":"Thêm thông tin"} · ${isQuote?"Báo giá":cfg.title}`).replace("{{modalContent}}",modalContent);
  $("#content").innerHTML=heading(isQuote?"Báo giá":cfg.title,isQuote?"Chọn khách hàng/list model, cung đường và giá theo cấu trúc màn hình đã khảo sát.":cfg.desc,`<span class="demo-pill"><i></i> DỮ LIỆU MẪU</span><button class="btn btn-primary" id="openMdmModal" type="button">${isQuote?"+ Tạo báo giá":"+ Thêm thông tin"}</button>`)+pageHtml; const modal=$("#mdmModal");const openModal=()=>{modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("mdm-modal-open");const first=modal.querySelector("input:not([type=file]),select,button");if(first)first.focus();};const closeModal=()=>{modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("mdm-modal-open");};
  $("#openMdmModal").onclick=openModal;$("#closeMdmModal").onclick=closeModal;modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});document.onkeydown=e=>{if(e.key==="Escape"&&modal.classList.contains("is-open"))closeModal();};
@@ -273,7 +273,7 @@ const maintenanceRows = [
 async function renderExcelImport() {
     const orderColumns = ["id_excel", "id_don_tong", "id_don_hang", "cung_duong", "bien_so_xe", "ma_lenh", "muc_dich_chuyen_di", "ten_khach_hang", "loai_khach_hang", "ngay_du_kien_lay_hang", "tong_doanh_thu", "tong_phu_phi", "tien_lai", "tien_hoa_hong", "tien_vat", "ten_thau_phu", "loai_don"];
     const fileRows = excelImportFiles.map(r => `<tr><td>${mdmSafe(r.file)}</td><td>${mdmSafe(r.batch)}</td><td>${mdmSafe(r.created)}</td></tr>`).join("");
-    const template = await loadPageTemplate("excel-import");
+    const template = await loadPageTemplate("input-system/excel-import");
     const orderHeaders = orderColumns.map(column => `<th>${column}</th>`).join("");
     const page = template.replace("{{fileCount}}", String(excelImportFiles.length)).replace("{{fileRows}}", fileRows || '<tr><td colspan="3" class="empty-cell">Chưa có file</td></tr>').replace("{{orderColumns}}", orderHeaders);
     $("#content").innerHTML = heading("Hệ thống nhập liệu", "Tiếp nhận bảng tính theo hai định dạng doanh thu và model xe.", `<span class="demo-pill"><i></i> DEMO · MOCK</span>`) + page;    for (const year of ["2020", "2019"]) {
@@ -292,7 +292,7 @@ async function renderExcelImport() {
 async function renderUploadModule() {
     const orderColumns = ["id_excel", "id_don_tong", "id_don_hang", "cung_duong", "bien_so_xe", "ma_lenh", "muc_dich_chuyen_di", "ten_khach_hang", "loai_khach_hang", "ngay_du_kien_lay_hang", "tong_doanh_thu", "tong_phu_phi", "tien_lai", "tien_hoa_hong", "tien_vat", "ten_thau_phu", "loai_don"];
     const fileRows = uploadFileRows.map(r => `<tr><td>${mdmSafe(r.file)}</td><td>${mdmSafe(r.batch)}</td></tr>`).join("");
-    const template = await loadPageTemplate("upload-module");
+    const template = await loadPageTemplate("logistics/upload-module");
     const orderHeaders = orderColumns.map(column => `<th>${column}</th>`).join("");
     const page = template.replace("{{fileCount}}", String(uploadFileRows.length)).replace("{{fileRows}}", fileRows || '<tr><td colspan="2" class="empty-cell">Chưa có file</td></tr>').replace("{{orderColumns}}", orderHeaders);
     $("#content").innerHTML = heading("Upload và gán đơn hàng", "Nhập dữ liệu đơn hàng theo tệp Excel, theo dõi batch đã tải và danh sách đơn được nhận diện.", `<span class="demo-pill"><i></i> DEMO · MOCK</span>`) + page;    const file = $("#orderUploadFile");
@@ -313,7 +313,7 @@ async function renderUploadModule() {
 
 async function renderMaintenance() {
     const columns = [["id","Mã bảo dưỡng"],["date","Ngày"],["tractor","Mã đầu kéo"],["plate","Biển số xe (nhãn gốc chưa rõ)"],["purpose","Mục đích"],["item","Tên vật tư"],["itemCode","Mã số vật tư"],["km","Số KM"],["content","Nội dung"],["note","Ghi chú vật tư"],["purpose","Mục đích (cột lặp trên giao diện gốc)"],["quantity","Số lượng"],["price","Đơn giá"],["vat","VAT (%)"],["recall","Ngày thu hồi/thay thế"],["totalKm","Tổng số KM sử dụng"],["supplier","Nhà cung cấp"],["repairShop","Nơi sửa chữa"]];
-    const template = await loadPageTemplate("maintenance");
+    const template = await loadPageTemplate("fleet/maintenance");
     $("#content").innerHTML = heading("Bảo dưỡng sửa chữa", "Theo dõi lịch sử bảo dưỡng, sử dụng phương tiện, vật tư và chi phí sửa chữa.", `<span class="demo-pill"><i></i> DỮ LIỆU DEMO</span>`) + template;
     $("#maintenanceCount").textContent = maintenanceRows.length;
     $("#maintenanceHeaders").innerHTML = columns.map(([,label])=>`<th>${label}</th>`).join("") + "<th>Thao tác</th>";
@@ -336,7 +336,7 @@ async function renderMaintenanceReport() {
     const reportTypes=[{id:"all",title:"Xuất Excel toàn bộ dữ liệu bảo dưỡng",fields:[]},{id:"plate",title:"Xuất báo cáo theo biển số xe",fields:["plate"]},{id:"purpose",title:"Xuất báo cáo theo mục đích",fields:["purpose"]},{id:"both",title:"Xuất báo cáo theo mục đích và biển số xe",fields:["purpose","plate"]}];
     const dates=()=>`<label class="online-entry-field"><span>Từ ngày *</span><input type="date" name="start" required></label><label class="online-entry-field"><span>Đến ngày *</span><input type="date" name="end" required></label>`;
     const extra=(fields)=>fields.map(f=>f==="plate"?`<label class="online-entry-field"><span>Biển số xe</span><input name="plate" list="reportVehicles" placeholder="Chọn hoặc nhập biển số xe"></label>`:`<label class="online-entry-field"><span>Mục đích</span><select name="purpose"><option value="">Tất cả mục đích</option><option>Bảo dưỡng</option><option>Sửa chữa</option><option>Thay thế</option></select></label>`).join("");
-    const template = await loadPageTemplate("maintenance-report");
+    const template = await loadPageTemplate("fleet/maintenance-report");
     const tableHeaders = ["Mã bảo dưỡng","Ngày","Mã đầu kéo","Biển số xe (nhãn gốc chưa rõ)","Mục đích","Tên vật tư","Mã số vật tư","Số KM","Nội dung","Ghi chú vật tư","Mục đích (cột lặp)","Số lượng","Đơn giá","VAT","Thành tiền"].map(h=>`<th>${h}</th>`).join("");
     const reportCards = reportTypes.map(t=>`<section class="panel maintenance-report-card"><div class="panel-head"><div><h2 class="panel-title">${t.title}</h2><p class="panel-subtitle">Bắt buộc nhập Từ ngày và Đến ngày.</p></div></div><form class="online-entry-form" data-maint-report="${t.id}"><div class="online-entry-grid">${dates()}${extra(t.fields)}</div><div class="online-entry-actions"><button class="btn primary" type="submit">XUẤT CSV (DEMO)</button></div></form></section>`).join("");
     const page = template
@@ -365,7 +365,7 @@ async function renderStockIn() {
     const rows = stockInRows.map(r => `<tr><td><button class="row-action edit-action" data-stockin-edit="${mdmSafe(r.id)}" aria-label="Sửa" title="Sửa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="row-action delete-action" data-stockin-delete="${mdmSafe(r.id)}" aria-label="Xóa" title="Xóa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg></button></td>` + cols.map(([k]) => "<td>" + mdmSafe(k === "price" ? money(r[k]) : r[k]) + "</td>").join("") + "</tr>").join("");
     const current = stockInRows.find(r => r.id === editingStockInId) || null;
     const val = k => current ? mdmSafe(current[k]) : "";
-    const template = await loadPageTemplate("stock-in");
+    const template = await loadPageTemplate("warehouse/stock-in");
     const page = template
       .replace("{{recordCount}}", String(stockInRows.length))
       .replace("{{columns}}", cols.map(c => "<th>"+c[1]+"</th>").join(""))
@@ -390,7 +390,7 @@ async function renderStockOut() {
     const outRows = stockOutRows.map(r => `<tr><td><button class="row-action delete-action" data-stockout-delete="${mdmSafe(r.id)}" aria-label="Xóa" title="Xóa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg></button></td>` + outCols.map(([k]) => "<td>" + mdmSafe(r[k]) + "</td>").join("") + "</tr>").join("");
     const available = getWarehouseBalanceRows().filter(r => r.quantity > 0);
     const stockRows = available.map(r => "<tr><td><input type=\"checkbox\" name=\"stockOutItem\" value=\"" + mdmSafe(r.code) + "\" " + (selectedStockOutItem === r.code ? "checked" : "") + "></td>" + stockCols.map(([k]) => "<td>" + mdmSafe(k === "price" ? money(r[k]) : r[k]) + "</td>").join("") + "</tr>").join("");
-    const template = await loadPageTemplate("stock-out");
+    const template = await loadPageTemplate("warehouse/stock-out");
     const page = template
       .replace("{{outCount}}", String(stockOutRows.length))
       .replace("{{outColumns}}", outCols.map(c => "<th>"+c[1]+"</th>").join(""))
@@ -411,7 +411,7 @@ async function renderInventory() {
     const totalQty = rows.reduce((sum, r) => sum + r.quantity, 0);
     const lowQty = rows.filter(r => r.quantity <= r.min).length;
     const body = rows.map(r => "<tr>" + [r.id,r.code,r.name,r.quantity,r.supplier,r.receiver,r.date,r.note,money(r.price),r.vat + "%"].map(v => "<td>" + mdmSafe(v) + "</td>").join("") + "</tr>").join("");
-    const template = await loadPageTemplate("inventory");
+    const template = await loadPageTemplate("warehouse/inventory");
     const columns = ["ID","Mã vật tư","Tên vật tư","Số lượng","Nhà cung cấp","Người nhập hàng","Ngày nhập kho","Ghi chú","Giá tiền","VAT"].map(x => "<th>"+x+"</th>").join("");
     const page = template.replaceAll("{{itemCount}}", String(rows.length)).replace("{{totalQty}}", String(totalQty)).replace("{{lowQty}}", String(lowQty)).replace("{{columns}}", columns).replace("{{rows}}", body);
     $("#content").innerHTML = heading("Tồn kho hàng", "Tra cứu số lượng vật tư còn lại sau các phiếu nhập và xuất trong bộ dữ liệu demo.", "<span class=\"demo-pill\"><i></i> DỮ LIỆU MOCK</span>") + page;
@@ -422,7 +422,7 @@ async function renderStockReport() {
     const outbound = stockOutRows.reduce((sum,r) => sum + Number(r.quantity || 0),0);
     const movements = stockInRows.map(r => ({date:r.date,type:"Nh\u1eadp kho",id:r.id,code:r.code,name:r.name,quantity:r.quantity,party:r.supplier,person:r.receiver,plate:"-",note:r.note})).concat(stockOutRows.map(r => ({date:r.date,type:"Xu\u1ea5t kho",id:r.id,code:r.code,name:r.name,quantity:r.quantity,party:r.recipient,person:r.handover,plate:r.plate,note:r.note}))).sort((a,b) => b.date.localeCompare(a.date));
     const body = movements.map(r => "<tr>" + [r.date,r.type,r.id,r.code,r.name,r.quantity,r.party,r.person,r.plate,r.note].map(v => "<td>" + mdmSafe(v) + "</td>").join("") + "</tr>").join("");
-    const template = await loadPageTemplate("stock-report");
+    const template = await loadPageTemplate("warehouse/stock-report");
     const columns = ["Ngày","Loại giao dịch","ID phiếu","Mã vật tư","Tên vật tư","Số lượng","Đối tác","Người thực hiện","Biển số xe","Ghi chú"].map(x => "<th>"+x+"</th>").join("");
     const page = template.replace("{{inbound}}", String(inbound)).replace("{{inCount}}", String(stockInRows.length)).replace("{{outbound}}", String(outbound)).replace("{{outCount}}", String(stockOutRows.length)).replace("{{balance}}", String(inbound-outbound)).replace("{{movementCount}}", String(movements.length)).replace("{{columns}}", columns).replace("{{rows}}", body || "<tr><td colspan=\"10\" class=\"empty-cell\">Chưa có giao dịch</td></tr>");
     $("#content").innerHTML = heading("Báo cáo xuất nhập kho", "Tổng hợp các giao dịch nhập và xuất kho trong bộ dữ liệu demo.", "<span class=\"demo-pill\"><i></i> DỮ LIỆU MOCK</span>") + page;
@@ -453,7 +453,7 @@ async function renderOnlineEntry() {
     const types = ["Đơn CTY", "Khách lẻ", "Cứu hộ", "Đơn phụ"];
     const type = state.onlineOrderType || types[0];
     const tabs = types.map(t => `<button type="button" role="tab" aria-selected="${type === t}" class="trip-order-tab ${type === t ? "active" : ""}" data-online-type="${t}">${t}</button>`).join("");
-    const pageTemplate = await loadPageTemplate("online-entry");
+    const pageTemplate = await loadPageTemplate("orders/online-entry");
     $("#content").innerHTML = heading("Nhập đơn online", "Chọn loại đơn cần nhập. Các đơn CTY, khách lẻ và cứu hộ dùng quy trình 3 bước như bản gốc.") + pageTemplate.replace("{{tabs}}", tabs);
     if (type === "Đơn phụ") {
         $("#content").innerHTML = heading("Nhập đơn online", "Chọn loại đơn cần nhập. Các đơn CTY, khách lẻ và cứu hộ dùng quy trình 3 bước như bản gốc.") + `<div class="trip-order-tabs online-order-tabs" role="tablist" aria-label="Loại đơn nhập online">${tabs}</div><div id="subOrderPage"></div>`;
@@ -526,7 +526,7 @@ async function renderSubOrderEntry() {
     const from=state.subOrderFrom||"",to=state.subOrderTo||"",code=state.subOrderCode||"Toàn Bộ";
     const visible=rows.filter(r=>(!from||r.date>=from)&&(!to||r.date<=to)&&(code==="Toàn Bộ"||r.type===code));
     const form=state.subOrderFormOpen?`<form id="subOrderForm" class="online-entry-form sub-order-form"><div class="panel-head"><div><h3 class="panel-title">Thêm Đơn Phụ</h3><p class="panel-subtitle">Chọn đơn hàng tổng làm căn cứ, sau đó nhập thông tin đơn phụ.</p></div></div><div class="online-entry-grid"><label class="online-entry-field"><span>Mã đơn hàng tổng *</span><select name="parent" required><option value="">Chọn đơn hàng tổng</option>${tripMockOrders.slice(0,20).map(o=>`<option value="${o.id}">${o.id} · ${o.customer}</option>`).join("")}</select></label><label class="online-entry-field"><span>Loại đơn *</span><select name="type" required>${codes.slice(1).map(c=>`<option>${c}</option>`).join("")}</select></label><label class="online-entry-field"><span>Biển số xe</span><select name="plate"><option value="">Chọn biển số xe</option>${[...new Set(drivers.map(d=>d.vehicle))].map(v=>`<option>${v}</option>`).join("")}</select></label><label class="online-entry-field"><span>Ngày dự kiến lấy hàng *</span><input type="date" name="date" required></label><label class="online-entry-field"><span>Khách hàng</span><input name="customer" placeholder="Mã khách hàng"></label><label class="online-entry-field"><span>Tên khách hàng</span><input name="customerName" placeholder="Tên khách hàng"></label><label class="online-entry-field"><span>Mã lệnh</span><input name="command" placeholder="Mã lệnh"></label><label class="online-entry-field"><span>Nơi lấy hàng</span><input name="pickup" placeholder="Địa điểm lấy hàng"></label><label class="online-entry-field"><span>Nơi trả hàng</span><input name="dropoff" placeholder="Địa điểm trả hàng"></label><label class="online-entry-field"><span>Cung đường</span><input name="route" placeholder="Cung đường"></label></div><div class="online-entry-actions"><button type="button" class="btn" id="cancelSubOrder">Hủy</button><button type="submit" class="btn primary">＋ Thêm đơn phụ</button></div></form>`:"";
-    const pageTemplate = await loadPageTemplate("sub-order-entry");
+    const pageTemplate = await loadPageTemplate("orders/sub-order-entry");
     const codeOptions = codes.map(c => `<option ${c === code ? "selected" : ""}>${c}</option>`).join("");
     const visibleRows = visible.map(r => `<tr><td>${r.id}</td><td>${r.plate || "—"}</td><td>${r.customer || "—"}</td><td>${r.customerName || "—"}</td><td>${r.command || "—"}</td><td>${r.date || "—"}</td><td>${r.pickup || "—"}</td><td>${r.dropoff || "—"}</td><td>${r.route || "—"}</td><td>${r.type || "—"}</td></tr>`).join("") || '<tr><td colspan="10" class="empty-cell">No records to display</td></tr>';
     const page = pageTemplate.replace("{{codeOptions}}", codeOptions).replace("{{from}}", from).replace("{{to}}", to).replace("{{form}}", form).replace("{{visibleCount}}", String(visible.length)).replace("{{visibleRows}}", visibleRows);
@@ -563,7 +563,7 @@ async function renderTripManagement() {
     state.tripPageIndex = Math.min(state.tripPageIndex || 0, pages - 1);
     const pageStart = filtered.length ? state.tripPageIndex * pageSize : 0;
     const pageRows = filtered.slice(pageStart, pageStart + pageSize);
-    const pageTemplate = await loadPageTemplate("trip-management");
+    const pageTemplate = await loadPageTemplate("orders/trip-management");
     const tabs = types.map(t => `<button type="button" role="tab" aria-selected="${type === t}" class="trip-order-tab ${type === t ? "active" : ""}" data-order-type="${t}">${t}<span>${rows.filter(r => r.orderType === t).length}</span></button>`).join("");
     const codeOptions = orderCodes.map((v, i) => { const value = i === 0 ? "none" : i === 1 ? "all" : v; return `<option value="${value}" ${code === value ? "selected" : ""}>${v}</option>`; }).join("");
     const headers = cols.map(([k, label]) => `<th>${label}</th>`).join("");
@@ -609,7 +609,7 @@ async function renderTripManagement() {
 }
 async function renderTracking() {
     const active = orders.filter(o => o.status === "Đang thực hiện" || o.status === "Chờ điều phối");
-    const template = await loadPageTemplate("tracking");
+    const template = await loadPageTemplate("logistics/tracking");
     const page = template.replace("{{inTransitCount}}", String(active.filter(x => x.status === "Đang thực hiện").length)).replace("{{waitingCount}}", String(active.filter(x => x.status === "Chờ điều phối").length));
     $("#content").innerHTML = heading("Theo dõi đơn hàng & lái xe", "Theo dõi tiến độ chuyến, tài xế và các mốc vận hành bằng dữ liệu mẫu.") + page;
     const draw = () => {
@@ -626,7 +626,7 @@ async function showTrackingDetail(o) {
     const steps = ["Tiếp nhận đơn", "Chờ điều phối", "Đã phân công lái xe", "Đang vận chuyển", "Giao hàng hoàn tất"];
     const current = o.status === "Chờ điều phối" ? 1 : 3;
     const stepMarkup = steps.map((step, index) => `<div class="timeline-step ${index <= current ? "complete" : ""}"><span class="timeline-dot">${index < current ? "✓" : index + 1}</span><div><b>${step}</b><small>${index < current ? "Đã hoàn tất" : index === current ? "Đang ở bước này" : "Chưa thực hiện"}</small></div></div>`).join("");
-    const template = await loadPageTemplate("tracking-detail", { activateStylesheet: false });
+    const template = await loadPageTemplate("logistics/tracking-detail", { activateStylesheet: false });
     $("#trackingDetail").innerHTML = template.replace("{{orderId}}", o.id).replace("{{route}}", o.route).replace("{{customer}}", o.customer).replace("{{driver}}", o.driver)
         .replace("{{statusClass}}", statusClass(o.status)).replace("{{status}}", o.status).replace("{{steps}}", stepMarkup)
         .replace("{{date}}", o.date).replace("{{amount}}", money(o.amount)).replace("{{driverCode}}", `DEMO-${o.id.slice(-3)}`);
@@ -635,7 +635,7 @@ async function renderReports(page) {
     const debt = page === "debt";
     const rows = orders;
     const total = rows.reduce((sum, order) => sum + order.amount, 0);
-    const template = await loadPageTemplate("reports");
+    const template = await loadPageTemplate("reports/reports");
     const chartBars = [42, 58, 51, 72, 64, 86].map((value, index) => `<div class="bar-wrap"><div class="bar" style="height:${value}%"></div><span class="bar-label">T${index + 1}</span></div>`).join("");
     const tableRows = rows.map(order => `<tr><td><span class="primary-cell">${order.id}</span></td><td>${order.customer}</td><td>${order.date}</td><td>${money(order.amount)}</td><td><span class="status ${statusClass(order.status)}">${order.status}</span></td></tr>`).join("");
     const pageHtml = template.replace("{{totalTitle}}", debt ? "Tổng công nợ" : "Tổng doanh thu").replace("{{totalValue}}", money(debt ? total * .28 : total))

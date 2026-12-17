@@ -42,15 +42,15 @@ Use the `page` query parameter to open a section directly:
 - `index.html` — application shell, shared navigation and content mount points.
 - `styles.css` — shared reset, typography, shell, navigation, header, footer and reusable components.
 - `app.js` — mock data, state, page selection, template loading, dynamic rendering and event handlers.
-- `pages/*.html` — 17 standalone HTML templates loaded by `app.js` and populated through named placeholders.
-- `pages/*.css` — one page-specific stylesheet for each HTML template; loaded and activated with its matching template.
+- `pages/<feature>/<module>/index.html` - 17 standalone HTML templates grouped by the major sidebar feature and its child modules.
+- `pages/<feature>/<module>/style.css` - one stylesheet paired with each module template and activated with it.
 - `scripts/check-templates.js` — checks HTML/CSS pairs, template references, unused/missing files and UTF-8 encoding.
 
 ### Template loading contract
 
-`loadPageTemplate(name)` fetches `./pages/${name}/index.html` and loads `./pages/${name}/style.css`. HTML and CSS are cached; only the active page stylesheet is enabled, while the previous page stylesheet is disabled. A page's static structure belongs in its HTML template and its page-only selectors belong in the matching CSS file. JavaScript remains responsible for data-driven content (for example table rows, option lists and wizard steps), state, event handlers and existing demo behavior. Shared navigation, page heading and reusable components remain styled by `styles.css`. Nested fragments can pass `{ activateStylesheet: false }` so they do not disable the stylesheet of the page that contains them (currently `tracking-detail/index.html` is styled by `tracking/style.css`).
+`loadPageTemplate(name)` fetches `./pages/${name}/index.html` and loads `./pages/${name}/style.css`. HTML and CSS are cached; only the active page stylesheet is enabled, while the previous page stylesheet is disabled. A page's static structure belongs in its HTML template and its page-only selectors belong in the matching CSS file. JavaScript remains responsible for data-driven content (for example table rows, option lists and wizard steps), state, event handlers and existing demo behavior. Shared navigation, page heading and reusable components remain styled by `styles.css`. Nested fragments can pass `{ activateStylesheet: false }` so they do not disable the stylesheet of the page that contains them (currently `logistics/tracking-detail/index.html` is styled by `logistics/tracking/style.css`).
 
-When changing a page's static structure or page-only appearance, edit its matching `index.html` and `style.css` files inside `pages/<page>/`. If adding or removing a template, keep the HTML/CSS pair and `loadPageTemplate()` references in sync. Keep all source, template and stylesheet files encoded as UTF-8.
+When changing a page's static structure or page-only appearance, edit its matching `index.html` and `style.css` files inside `pages/<feature>/<module>/`. If adding or removing a template, keep the HTML/CSS pair and `loadPageTemplate()` references in sync. Keep all source, template and stylesheet files encoded as UTF-8.
 
 ## Scope and limitations
 
