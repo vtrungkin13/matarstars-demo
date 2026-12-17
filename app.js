@@ -18,7 +18,7 @@ async function activatePageStylesheet(name, request) {
         stylesheetPromise = new Promise((resolve, reject) => {
             const link = document.createElement("link");
             link.rel = "stylesheet";
-            link.href = `./pages/${name}.css`;
+            link.href = `./pages/${name}/style.css`;
             link.dataset.pageStylesheet = name;
             link.media = "not all";
             link.onload = () => resolve(link);
@@ -40,7 +40,7 @@ async function activatePageStylesheet(name, request) {
 }
 async function loadPageTemplate(name, { activateStylesheet = true } = {}) {
     if (!pageTemplateCache.has(name)) {
-        const response = await fetch(`./pages/${name}.html`);
+        const response = await fetch(`./pages/${name}/index.html`);
         if (!response.ok) throw new Error(`Kh\u00f4ng th\u1ec3 t\u1ea3i template ${name}: HTTP ${response.status}`);
         pageTemplateCache.set(name, await response.text());
     }

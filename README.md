@@ -48,9 +48,9 @@ Use the `page` query parameter to open a section directly:
 
 ### Template loading contract
 
-`loadPageTemplate(name)` fetches `./pages/${name}.html` and loads `./pages/${name}.css`. HTML and CSS are cached; only the active page stylesheet is enabled, while the previous page stylesheet is disabled. A page's static structure belongs in its HTML template and its page-only selectors belong in the matching CSS file. JavaScript remains responsible for data-driven content (for example table rows, option lists and wizard steps), state, event handlers and existing demo behavior. Shared navigation, page heading and reusable components remain styled by `styles.css`. Nested fragments can pass `{ activateStylesheet: false }` so they do not disable the stylesheet of the page that contains them (currently `tracking-detail.html` is styled by `tracking.css`).
+`loadPageTemplate(name)` fetches `./pages/${name}/index.html` and loads `./pages/${name}/style.css`. HTML and CSS are cached; only the active page stylesheet is enabled, while the previous page stylesheet is disabled. A page's static structure belongs in its HTML template and its page-only selectors belong in the matching CSS file. JavaScript remains responsible for data-driven content (for example table rows, option lists and wizard steps), state, event handlers and existing demo behavior. Shared navigation, page heading and reusable components remain styled by `styles.css`. Nested fragments can pass `{ activateStylesheet: false }` so they do not disable the stylesheet of the page that contains them (currently `tracking-detail/index.html` is styled by `tracking/style.css`).
 
-When changing a page's static structure or page-only appearance, edit its matching `.html` and `.css` files under `pages/`. If adding or removing a template, keep the HTML/CSS pair and `loadPageTemplate()` references in sync. Keep all source, template and stylesheet files encoded as UTF-8.
+When changing a page's static structure or page-only appearance, edit its matching `index.html` and `style.css` files inside `pages/<page>/`. If adding or removing a template, keep the HTML/CSS pair and `loadPageTemplate()` references in sync. Keep all source, template and stylesheet files encoded as UTF-8.
 
 ## Scope and limitations
 
