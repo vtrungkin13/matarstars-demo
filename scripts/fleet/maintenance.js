@@ -7,7 +7,7 @@ async function renderMaintenance() {
     $("#maintenanceCount").textContent = maintenanceRows.length;
     $("#maintenanceHeaders").innerHTML = columns.map(([,label])=>`<th>${label}</th>`).join("") + "<th>Thao tác</th>";
     const renderRows = () => {
-        const rows = maintenanceRows.map((r,i)=>`<tr>${columns.map(([k])=>`<td>${k==="price"||k==="total"?Number(r[k]).toLocaleString("vi-VN"):mdmSafe(r[k])}</td>`).join("")}<td><button class="row-action" data-maint-view="${i}">Xem</button><button class="row-action" data-maint-delete="${i}">Xóa</button></td></tr>`).join("");
+        const rows = maintenanceRows.map((r,i)=>`<tr>${columns.map(([k])=>`<td>${k==="price"||k==="total"?Number(r[k]).toLocaleString("vi-VN"):mdmSafe(r[k])}</td>`).join("")}<td><button class="row-action" data-maint-view="${i}">Xem</button><button class="row-action delete-action" data-maint-delete="${i}" aria-label="Xóa" title="Xóa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg></button></td></tr>`).join("");
         $("#maintenanceRows").innerHTML = rows || `<tr><td colspan="${columns.length+1}" class="empty-cell">Không có dữ liệu</td></tr>`;
         $("#maintenanceCount").textContent = maintenanceRows.length;
         document.querySelectorAll("[data-maint-view]").forEach(b=>b.onclick=()=>{const r=maintenanceRows[Number(b.dataset.maintView)];toast(`${r.id}: ${r.plate} | ${r.purpose} | ${r.content}`)});
