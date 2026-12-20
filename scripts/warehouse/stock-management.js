@@ -23,6 +23,30 @@ async function renderStockIn() {
     $("#stockInReset").onclick = () => { editingStockInId = ""; setTimeout(renderStockIn,0); };
     $("#stockInForm").onsubmit = e => { e.preventDefault(); if (!e.currentTarget.reportValidity()) return; const d = Object.fromEntries(new FormData(e.currentTarget).entries()); const record = { id: editingStockInId || "NK-DEMO-" + String(Date.now()).slice(-6), code: d.code.trim(), name: d.name.trim(), quantity: Number(d.quantity), supplier: d.supplier.trim(), receiver: d.receiver.trim(), date: d.date, note: d.note.trim(), price: Number(d.price), vat: Number(d.vat) }; if (editingStockInId) { const i = stockInRows.findIndex(x => x.id === editingStockInId); if (i >= 0) stockInRows[i] = record; } else stockInRows.unshift(record); if (!warehouseItems.some(x => x.code === record.code)) warehouseItems.push({ code: record.code, name: record.name, unit: "\u0110\u01a1n v\u1ecb", min: 0, price: record.price, vat: record.vat }); editingStockInId = ""; renderStockIn(); toast("\u0110\u00e3 l\u01b0u phi\u1ebfu nh\u1eadp mock"); };
 }
+function updateSelection() {
+    const selectedItem = getWarehouseBalanceRows().find(r => r.code === selectedStockOutItem && r.quantity > 0);
+    const summary = $("#stockOutSelectedSummary");
+    const quantityInput = $("#stockOutQuantity");
+
+    document.querySelectorAll('input[name="stockOutItem"]').forEach(input => {
+        input.checked = Boolean(selectedItem && input.value === selectedItem.code);
+    });
+
+    if (!selectedItem) {
+        selectedStockOutItem = "";
+        summary.textContent = "Chưa chọn vật tư.";
+        quantityInput.removeAttribute("max");
+        quantityInput.value = "";
+        return;
+    }
+
+    summary.textContent = `Đã chọn: ${selectedItem.name} (${selectedItem.code}) — số lượng còn lại: ${selectedItem.quantity}.`;
+    quantityInput.max = String(selectedItem.quantity);
+    if (quantityInput.value && Number(quantityInput.value) > selectedItem.quantity) {
+        quantityInput.value = String(selectedItem.quantity);
+    }
+}
+
 async function renderStockOut() {
     const outCols = [["id","ID"],["code","M\u00e3 v\u1eadt t\u01b0"],["name","T\u00ean v\u1eadt t\u01b0"],["quantity","S\u1ed1 l\u01b0\u1ee3ng"],["handover","Ng\u01b0\u1eddi b\u00e0n giao"],["recipient","Ng\u01b0\u1eddi nh\u1eadn"],["plate","Bi\u1ec3n s\u1ed1 xe"],["date","Ng\u00e0y xuất kho"],["note","Ghi ch\u00fa"]];
     const stockCols = [["code","M\u00e3 v\u1eadt t\u01b0"],["name","T\u00ean v\u1eadt t\u01b0"],["quantity","S\u1ed1 l\u01b0\u1ee3ng c\u00f2n lại"],["supplier","Nh\u00e0 cung c\u1ea5p"],["receiver","Ng\u01b0\u1eddi nh\u1eadp h\u00e0ng"],["date","Ng\u00e0y nh\u1eadp kho"],["note","Ghi ch\u00fa"],["price","Gi\u00e1 ti\u1ec1n"],["vat","VAT"]];

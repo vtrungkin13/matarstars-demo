@@ -1,0 +1,434 @@
+[
+  {
+    "id": "DR-1001",
+    "name": "Nguyễn Minh An",
+    "phone": "0901 234 567",
+    "vehicle": "51D-128.45",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2024-02-12"
+  },
+  {
+    "id": "DR-1002",
+    "name": "Trần Quốc Bảo",
+    "phone": "0902 345 678",
+    "vehicle": "51D-236.18",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2023-11-08"
+  },
+  {
+    "id": "DR-1003",
+    "name": "Lê Hoàng Nam",
+    "phone": "0903 456 789",
+    "vehicle": "50H-091.27",
+    "type": "Xe tải",
+    "status": "Tạm nghỉ",
+    "joined": "2024-05-20"
+  },
+  {
+    "id": "DR-1004",
+    "name": "Phạm Đức Long",
+    "phone": "0904 567 890",
+    "vehicle": "51C-456.72",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2022-09-14"
+  },
+  {
+    "id": "DR-1005",
+    "name": "Võ Thành Đạt",
+    "phone": "0905 678 901",
+    "vehicle": "50H-773.20",
+    "type": "Xe tải",
+    "status": "Chờ xác nhận",
+    "joined": "2025-01-06"
+  },
+  {
+    "id": "DR-1006",
+    "name": "Đặng Tuấn Kiệt",
+    "phone": "0906 789 012",
+    "vehicle": "51D-802.11",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2023-07-19"
+  },
+  {
+    "id": "DR-1007",
+    "name": "Bùi Anh Khoa",
+    "phone": "0907 890 123",
+    "vehicle": "51C-620.33",
+    "type": "Xe tải",
+    "status": "Tạm nghỉ",
+    "joined": "2024-10-03"
+  },
+  {
+    "id": "DR-1008",
+    "name": "Đỗ Nhật Huy",
+    "phone": "0908 901 234",
+    "vehicle": "50H-551.06",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2022-12-22"
+  },
+  {
+    "id": "DR-1009",
+    "name": "Hoàng Gia Phúc",
+    "phone": "0909 012 345",
+    "vehicle": "51D-918.64",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2025-03-11"
+  },
+  {
+    "id": "DR-1010",
+    "name": "Ngô Thanh Tùng",
+    "phone": "0910 123 456",
+    "vehicle": "51C-307.59",
+    "type": "Xe đầu kéo",
+    "status": "Chờ xác nhận",
+    "joined": "2024-08-17"
+  },
+  {
+    "id": "DR-1011",
+    "name": "Hồ Quang Vinh",
+    "phone": "0911 234 567",
+    "vehicle": "50H-190.88",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2023-04-28"
+  },
+  {
+    "id": "DR-1012",
+    "name": "Dương Thành Công",
+    "phone": "0912 345 678",
+    "vehicle": "51D-663.21",
+    "type": "Xe cứu hộ",
+    "status": "Tạm nghỉ",
+    "joined": "2024-01-30"
+  },
+  {
+    "id": "DR-1013",
+    "name": "Nguyễn Văn Hùng",
+    "phone": "0913 000 000",
+    "vehicle": "50H-210.31",
+    "type": "Xe tải",
+    "status": "Tạm nghỉ",
+    "joined": "2020-01-01"
+  },
+  {
+    "id": "DR-1014",
+    "name": "Trần Minh Đức",
+    "phone": "0913 007 919",
+    "vehicle": "51D-227.44",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2021-02-02"
+  },
+  {
+    "id": "DR-1015",
+    "name": "Lê Quốc Thịnh",
+    "phone": "0913 015 838",
+    "vehicle": "51C-244.57",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2022-03-03"
+  },
+  {
+    "id": "DR-1016",
+    "name": "Phạm Thành Đạt",
+    "phone": "0913 023 757",
+    "vehicle": "50H-261.70",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2023-04-04"
+  },
+  {
+    "id": "DR-1017",
+    "name": "Võ Hoàng Phúc",
+    "phone": "0913 031 676",
+    "vehicle": "51D-278.83",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2024-05-05"
+  },
+  {
+    "id": "DR-1018",
+    "name": "Đặng Minh Tâm",
+    "phone": "0913 039 595",
+    "vehicle": "51C-295.96",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2020-06-06"
+  },
+  {
+    "id": "DR-1019",
+    "name": "Bùi Quốc Khánh",
+    "phone": "0913 047 514",
+    "vehicle": "50H-312.09",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2021-07-07"
+  },
+  {
+    "id": "DR-1020",
+    "name": "Đỗ Thanh Bình",
+    "phone": "0913 055 433",
+    "vehicle": "51D-329.22",
+    "type": "Xe đầu kéo",
+    "status": "Tạm nghỉ",
+    "joined": "2022-08-08"
+  },
+  {
+    "id": "DR-1021",
+    "name": "Hồ Anh Tuấn",
+    "phone": "0913 063 352",
+    "vehicle": "51C-346.35",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2023-09-09"
+  },
+  {
+    "id": "DR-1022",
+    "name": "Dương Gia Bảo",
+    "phone": "0913 071 271",
+    "vehicle": "50H-363.48",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2024-10-10"
+  },
+  {
+    "id": "DR-1023",
+    "name": "Mai Văn Phát",
+    "phone": "0913 079 190",
+    "vehicle": "51D-380.61",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2020-11-11"
+  },
+  {
+    "id": "DR-1024",
+    "name": "Cao Nhật Trường",
+    "phone": "0913 087 109",
+    "vehicle": "51C-397.74",
+    "type": "Xe cứu hộ",
+    "status": "Chờ xác nhận",
+    "joined": "2021-12-12"
+  },
+  {
+    "id": "DR-1025",
+    "name": "Nguyễn Văn Hùng 2",
+    "phone": "0913 095 028",
+    "vehicle": "50H-414.87",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2022-01-13"
+  },
+  {
+    "id": "DR-1026",
+    "name": "Trần Minh Đức 2",
+    "phone": "0913 102 947",
+    "vehicle": "51D-431.00",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2023-02-14"
+  },
+  {
+    "id": "DR-1027",
+    "name": "Lê Quốc Thịnh 2",
+    "phone": "0913 110 866",
+    "vehicle": "51C-448.13",
+    "type": "Xe cứu hộ",
+    "status": "Tạm nghỉ",
+    "joined": "2024-03-15"
+  },
+  {
+    "id": "DR-1028",
+    "name": "Phạm Thành Đạt 2",
+    "phone": "0913 118 785",
+    "vehicle": "50H-465.26",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2020-04-16"
+  },
+  {
+    "id": "DR-1029",
+    "name": "Võ Hoàng Phúc 2",
+    "phone": "0913 126 704",
+    "vehicle": "51D-482.39",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2021-05-17"
+  },
+  {
+    "id": "DR-1030",
+    "name": "Đặng Minh Tâm 2",
+    "phone": "0913 134 623",
+    "vehicle": "51C-499.52",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2022-06-18"
+  },
+  {
+    "id": "DR-1031",
+    "name": "Bùi Quốc Khánh 2",
+    "phone": "0913 142 542",
+    "vehicle": "50H-516.65",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2023-07-19"
+  },
+  {
+    "id": "DR-1032",
+    "name": "Đỗ Thanh Bình 2",
+    "phone": "0913 150 461",
+    "vehicle": "51D-533.78",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2024-08-20"
+  },
+  {
+    "id": "DR-1033",
+    "name": "Hồ Anh Tuấn 2",
+    "phone": "0913 158 380",
+    "vehicle": "51C-550.91",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2020-09-21"
+  },
+  {
+    "id": "DR-1034",
+    "name": "Dương Gia Bảo 2",
+    "phone": "0913 166 299",
+    "vehicle": "50H-567.04",
+    "type": "Xe tải",
+    "status": "Tạm nghỉ",
+    "joined": "2021-10-22"
+  },
+  {
+    "id": "DR-1035",
+    "name": "Mai Văn Phát 2",
+    "phone": "0913 174 218",
+    "vehicle": "51D-584.17",
+    "type": "Xe đầu kéo",
+    "status": "Chờ xác nhận",
+    "joined": "2022-11-23"
+  },
+  {
+    "id": "DR-1036",
+    "name": "Cao Nhật Trường 2",
+    "phone": "0913 182 137",
+    "vehicle": "51C-601.30",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2023-12-24"
+  },
+  {
+    "id": "DR-1037",
+    "name": "Nguyễn Văn Hùng 3",
+    "phone": "0913 190 056",
+    "vehicle": "50H-618.43",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2024-01-25"
+  },
+  {
+    "id": "DR-1038",
+    "name": "Trần Minh Đức 3",
+    "phone": "0913 197 975",
+    "vehicle": "51D-635.56",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2020-02-26"
+  },
+  {
+    "id": "DR-1039",
+    "name": "Lê Quốc Thịnh 3",
+    "phone": "0913 205 894",
+    "vehicle": "51C-652.69",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2021-03-27"
+  },
+  {
+    "id": "DR-1040",
+    "name": "Phạm Thành Đạt 3",
+    "phone": "0913 213 813",
+    "vehicle": "50H-669.82",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2022-04-01"
+  },
+  {
+    "id": "DR-1041",
+    "name": "Võ Hoàng Phúc 3",
+    "phone": "0913 221 732",
+    "vehicle": "51D-686.95",
+    "type": "Xe đầu kéo",
+    "status": "Tạm nghỉ",
+    "joined": "2023-05-02"
+  },
+  {
+    "id": "DR-1042",
+    "name": "Đặng Minh Tâm 3",
+    "phone": "0913 229 651",
+    "vehicle": "51C-703.08",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2024-06-03"
+  },
+  {
+    "id": "DR-1043",
+    "name": "Bùi Quốc Khánh 3",
+    "phone": "0913 237 570",
+    "vehicle": "50H-720.21",
+    "type": "Xe tải",
+    "status": "Đang hoạt động",
+    "joined": "2020-07-04"
+  },
+  {
+    "id": "DR-1044",
+    "name": "Đỗ Thanh Bình 3",
+    "phone": "0913 245 489",
+    "vehicle": "51D-737.34",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2021-08-05"
+  },
+  {
+    "id": "DR-1045",
+    "name": "Hồ Anh Tuấn 3",
+    "phone": "0913 253 408",
+    "vehicle": "51C-754.47",
+    "type": "Xe cứu hộ",
+    "status": "Đang hoạt động",
+    "joined": "2022-09-06"
+  },
+  {
+    "id": "DR-1046",
+    "name": "Dương Gia Bảo 3",
+    "phone": "0913 261 327",
+    "vehicle": "50H-771.60",
+    "type": "Xe tải",
+    "status": "Chờ xác nhận",
+    "joined": "2023-10-07"
+  },
+  {
+    "id": "DR-1047",
+    "name": "Mai Văn Phát 3",
+    "phone": "0913 269 246",
+    "vehicle": "51D-788.73",
+    "type": "Xe đầu kéo",
+    "status": "Đang hoạt động",
+    "joined": "2024-11-08"
+  },
+  {
+    "id": "DR-1048",
+    "name": "Cao Nhật Trường 3",
+    "phone": "0913 277 165",
+    "vehicle": "51C-805.86",
+    "type": "Xe cứu hộ",
+    "status": "Tạm nghỉ",
+    "joined": "2020-12-09"
+  }
+]

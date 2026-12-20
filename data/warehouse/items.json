@@ -1,0 +1,66 @@
+[
+  {
+    "code": "VT-001",
+    "name": "Lốp xe tải 11R22.5",
+    "unit": "Cái",
+    "min": 8,
+    "price": 3200000,
+    "vat": 10
+  },
+  {
+    "code": "VT-002",
+    "name": "Dầu động cơ 15W-40",
+    "unit": "Can",
+    "min": 10,
+    "price": 850000,
+    "vat": 10
+  },
+  {
+    "code": "VT-003",
+    "name": "Lọc dầu động cơ",
+    "unit": "Cái",
+    "min": 12,
+    "price": 185000,
+    "vat": 10
+  },
+  {
+    "code": "VT-004",
+    "name": "Dây curoa",
+    "unit": "Sợi",
+    "min": 8,
+    "price": 420000,
+    "vat": 10
+  },
+  {
+    "code": "VT-005",
+    "name": "Má phanh xe tải",
+    "unit": "Bộ",
+    "min": 6,
+    "price": 1250000,
+    "vat": 10
+  },
+  {
+    "code": "VT-006",
+    "name": "Ắc quy 12V",
+    "unit": "Bình",
+    "min": 5,
+    "price": 2150000,
+    "vat": 10
+  },
+  {
+    "code": "VT-007",
+    "name": "Bóng đèn pha",
+    "unit": "Cái",
+    "min": 10,
+    "price": 160000,
+    "vat": 8
+  },
+  {
+    "code": "VT-008",
+    "name": "Dây tăng đơ",
+    "unit": "Bộ",
+    "min": 12,
+    "price": 95000,
+    "vat": 8
+  }
+]

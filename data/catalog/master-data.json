@@ -1,0 +1,108 @@
+{
+  "mdm-drivers": [
+    {
+      "id": "LX-001",
+      "name": "Nguyễn Minh An",
+      "phone": "0901 234 567",
+      "plate": "51D-128.45",
+      "title": "Lái xe",
+      "relative": "Nguyễn Thị Mai",
+      "relativePhone": "0908 111 222"
+    },
+    {
+      "id": "LX-002",
+      "name": "Trần Quốc Bảo",
+      "phone": "0902 345 678",
+      "plate": "51D-236.18",
+      "title": "Lái xe",
+      "relative": "Trần Văn Nam",
+      "relativePhone": "0908 222 333"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "XE-001",
+      "kind": "Xe đầu kéo",
+      "name": "Howo A7",
+      "plate": "51D-128.45",
+      "tractor": "DT-001"
+    },
+    {
+      "id": "XE-002",
+      "kind": "Xe tải",
+      "name": "Hyundai HD",
+      "plate": "50H-091.27",
+      "tractor": "DT-002"
+    }
+  ],
+  "mdm-retail": [
+    {
+      "id": "KL-001",
+      "company": "Cửa hàng Minh Tâm",
+      "address": "Bình Tân, TP.HCM",
+      "email": "minhtam@example.test",
+      "phone": "0901 111 222",
+      "contact": "Nguyễn Minh Tâm",
+      "tax": "0310000001"
+    },
+    {
+      "id": "KL-002",
+      "company": "Nội thất An Khang",
+      "address": "Thủ Đức, TP.HCM",
+      "email": "ankhang@example.test",
+      "phone": "0902 222 333",
+      "contact": "Trần An Khang",
+      "tax": "0310000002"
+    }
+  ],
+  "mdm-routes": [
+    {
+      "id": "CD-001",
+      "route": "TP.HCM – Bình Dương",
+      "toll": 120000,
+      "law": 50000,
+      "meal": 100000,
+      "salary": 350000,
+      "insurance": 80000,
+      "fuel": 650000
+    },
+    {
+      "id": "CD-002",
+      "route": "TP.HCM – Đồng Nai",
+      "toll": 90000,
+      "law": 40000,
+      "meal": 100000,
+      "salary": 320000,
+      "insurance": 75000,
+      "fuel": 520000
+    }
+  ],
+  "customers": [
+    {
+      "id": "KH-001",
+      "customer": "Công ty Minh Phát",
+      "tax": "0311111111",
+      "lists": "Xe tải 5T, Xe đầu kéo"
+    },
+    {
+      "id": "KH-002",
+      "customer": "Công ty Đại Nam",
+      "tax": "0312222222",
+      "lists": "Xe tải 8T"
+    }
+  ],
+  "mdm-subcontractors": [
+    {
+      "id": "TP-001",
+      "company": "Vận tải Thành Công",
+      "address": "Long An",
+      "email": "contact@thanhcong.example.test",
+      "phone": "0903 111 222",
+      "website": "thanhcong.example.test",
+      "contact": "Lê Thành Công",
+      "contactPhone": "0903 333 444",
+      "contactEmail": "cong@example.test"
+    }
+  ],
+  "mdm-quotes": []
+}

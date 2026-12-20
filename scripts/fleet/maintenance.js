@@ -1,10 +1,4 @@
 // Extracted from the original app.js; classic-script globals are intentionally shared.
-const maintenanceRows = [
-    { id:"BD-0001", date:"2026-12-02", tractor:"51D-128.45", plate:"51D-128.45", purpose:"Bảo dưỡng", item:"Lọc dầu động cơ", itemCode:"VT-002", km:125000, content:"Thay lọc dầu và kiểm tra hệ thống phanh", note:"Vật tư minh họa", quantity:1, price:450000, vat:10, total:495000, recall:"2027-03-02", totalKm:5000, supplier:"Nhà cung cấp mẫu A", repairShop:"Gara mẫu 1" },
-    { id:"BD-0002", date:"2026-11-18", tractor:"51D-236.18", plate:"51D-236.18", purpose:"Sửa chữa", item:"Dây curoa", itemCode:"VT-014", km:98200, content:"Kiểm tra và thay dây curoa", note:"Vật tư thay thế", quantity:1, price:780000, vat:10, total:858000, recall:"2027-05-18", totalKm:8000, supplier:"Nhà cung cấp mẫu B", repairShop:"Cơ sở sửa chữa mẫu" },
-    { id:"BD-0003", date:"2026-10-29", tractor:"50H-091.27", plate:"50H-091.27", purpose:"Thay thế", item:"Bóng đèn pha", itemCode:"VT-021", km:76500, content:"Thay bóng đèn pha bên trái", note:"Vật tư minh họa", quantity:2, price:160000, vat:8, total:345600, recall:"2027-04-29", totalKm:6000, supplier:"Nhà cung cấp mẫu C", repairShop:"Gara mẫu 2" }
-];
-
 
 async function renderMaintenance() {
     const columns = [["id","Mã bảo dưỡng"],["date","Ngày"],["tractor","Mã đầu kéo"],["plate","Biển số xe (nhãn gốc chưa rõ)"],["purpose","Mục đích"],["item","Tên vật tư"],["itemCode","Mã số vật tư"],["km","Số KM"],["content","Nội dung"],["note","Ghi chú vật tư"],["purpose","Mục đích (cột lặp trên giao diện gốc)"],["quantity","Số lượng"],["price","Đơn giá"],["vat","VAT (%)"],["recall","Ngày thu hồi/thay thế"],["totalKm","Tổng số KM sử dụng"],["supplier","Nhà cung cấp"],["repairShop","Nơi sửa chữa"]];

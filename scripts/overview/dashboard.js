@@ -1,6 +1,6 @@
 // Extracted from the original app.js; classic-script globals are intentionally shared.
 async function dashboard() {
-    const months = Array.from({ length: 12 }, (_, i) => ({ m: String(i + 1), a: [5200, 3100, 4200, 3900, 3400, 3900, 4700, 3600, 4000, 5200, 6100, 2800][i], b: [6100, 5800, 6400, 6500, 6000, 6200, 6600, 6100, 6400, 7000, 6800, 3000][i], c: [5900, 6100, 6000, 5000, 4700, 4200, 3900, 3600, 3300, 6500, 250, 0][i] }));
+    const months = dashboardMonths;
     const count = Number(state.chartRange || 12), shown = months.slice(-count);
     const x = i => 56 + i * (1128 / Math.max(1, shown.length - 1));
     const y = value => 360 - Math.max(0, Math.min(6000, value)) / 6000 * 330;

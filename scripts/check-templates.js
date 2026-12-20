@@ -1,12 +1,14 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const pages = path.join(root, 'pages');
 const scriptsRoot = path.join(root, 'scripts');
+const dataRoot = path.join(root, 'data');
 const decoder = new TextDecoder('utf-8', { fatal: true });
 const errors = [];
 const referencedTemplates = new Set();
 const loadedScripts = new Set();
+const referencedData = new Set();
 const featureFolders = new Set();
 const moduleFolders = new Set();
 
@@ -21,17 +23,31 @@ function checkUtf8(file, label) {
   }
 }
 
-const index = checkUtf8(path.join(root, 'index.html'), 'index.html');
-for (const match of index.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
-  const src = match[1];
-  if (!src.startsWith('./') || !src.endsWith('.js')) continue;
-  const relative = src.slice(2);
-  const file = path.resolve(root, relative);
-  if (!file.startsWith(root + path.sep)) { errors.push(`Script escapes project root: ${src}`); continue; }
-  if (!fs.existsSync(file)) { errors.push(`Missing script: ${src}`); continue; }
-  loadedScripts.add(relative.replaceAll('\\', '/'));
-  const content = checkUtf8(file, relative);
+function addScript(relative, sourceLabel) {
+  const normalized = relative.replaceAll('\\', '/').replace(/^\.\//, '');
+  const file = path.resolve(root, normalized);
+  if (!file.startsWith(root + path.sep)) { errors.push(`Script escapes project root: ${sourceLabel}`); return; }
+  if (!fs.existsSync(file)) { errors.push(`Missing script: ${sourceLabel}`); return; }
+  loadedScripts.add(normalized);
+  const content = checkUtf8(file, normalized);
   for (const template of content.matchAll(/loadPageTemplate\(\s*["']([^"']+)["']/g)) referencedTemplates.add(template[1]);
+  if (normalized === 'scripts/core/data-loader.js') {
+    for (const match of content.matchAll(/["'](scripts\/[^"']+\.js|app\.js)["']/g)) addScript(match[1], match[1]);
+    for (const match of content.matchAll(/["']\.\/(data\/[^"']+\.json)["']/g)) referencedData.add(match[1]);
+  }
+}
+
+const index = checkUtf8(path.join(root, 'index.html'), 'index.html');
+for (const match of index.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) addScript(match[1], match[1]);
+
+function walkFiles(dir, callback, relative = '') {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const child = relative ? `${relative}/${entry.name}` : entry.name;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(full, callback, child);
+    else callback(full, child);
+  }
 }
 
 function walkPages(dir, relative = '') {
@@ -59,19 +75,23 @@ for (const name of moduleFolders) if (!referencedTemplates.has(name)) errors.pus
 for (const name of featureFolders) if (![...referencedTemplates].some(key => key.startsWith(`${name}/`))) errors.push(`Orphan feature folder: pages/${name}`);
 for (const name of new Set([...referencedTemplates].map(key => key.split('/')[0]))) if (!featureFolders.has(name)) errors.push(`Missing feature folder: pages/${name}`);
 
-function walkScripts(dir, relative = '') {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const child = relative ? `${relative}/${entry.name}` : entry.name;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkScripts(full, child);
-    else if (entry.name.endsWith('.js') && child !== 'check-templates.js') {
-      if (!loadedScripts.has(`scripts/${child}`)) errors.push(`Unloaded JavaScript module: scripts/${child}`);
-      checkUtf8(full, `scripts/${child}`);
-    }
+walkFiles(scriptsRoot, (full, child) => {
+  if (child.endsWith('.js') && child !== 'check-templates.js') {
+    const relative = `scripts/${child}`;
+    if (!loadedScripts.has(relative)) errors.push(`Unloaded JavaScript module: ${relative}`);
+    checkUtf8(full, relative);
   }
-}
-walkScripts(scriptsRoot);
+});
+
+walkFiles(dataRoot, (full, child) => {
+  if (!child.endsWith('.json')) { errors.push(`Unexpected data file: data/${child}`); return; }
+  const relative = `data/${child}`;
+  if (!referencedData.has(relative)) errors.push(`Unreferenced JSON fixture: ${relative}`);
+  const content = checkUtf8(full, relative);
+  try { JSON.parse(content); } catch (error) { errors.push(`Invalid JSON: ${relative} (${error.message})`); }
+});
+for (const relative of referencedData) if (!fs.existsSync(path.join(root, relative))) errors.push(`Missing JSON fixture: ${relative}`);
 for (const file of ['app.js', 'styles.css', 'README.md']) checkUtf8(path.join(root, file), file);
 
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
-else console.log(`PASS: ${referencedTemplates.size} templates, ${loadedScripts.size} loaded scripts, ${featureFolders.size} page feature folders, UTF-8 valid.`);
+else console.log(`PASS: ${referencedTemplates.size} templates, ${loadedScripts.size} loaded scripts, ${referencedData.size} JSON fixtures, ${featureFolders.size} page feature folders, UTF-8 valid.`);

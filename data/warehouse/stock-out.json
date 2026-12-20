@@ -1,0 +1,90 @@
+[
+  {
+    "id": "XK-DEMO-001",
+    "code": "VT-001",
+    "name": "Lốp xe tải 11R22.5",
+    "quantity": 5,
+    "handover": "Trần Văn Thắng",
+    "recipient": "Tổ bảo dưỡng",
+    "plate": "51D-128.45",
+    "date": "2026-12-05",
+    "note": "Thay lốp xe"
+  },
+  {
+    "id": "XK-DEMO-002",
+    "code": "VT-002",
+    "name": "Dầu động cơ 15W-40",
+    "quantity": 8,
+    "handover": "Nguyễn Hữu Tài",
+    "recipient": "Tổ bảo dưỡng",
+    "plate": "51D-236.18",
+    "date": "2026-12-06",
+    "note": "Bảo dưỡng định kỳ"
+  },
+  {
+    "id": "XK-DEMO-003",
+    "code": "VT-003",
+    "name": "Lọc dầu động cơ",
+    "quantity": 12,
+    "handover": "Nguyễn Hữu Tài",
+    "recipient": "Lê Quang Hùng",
+    "plate": "50H-091.27",
+    "date": "2026-12-07",
+    "note": "Thay lọc dầu"
+  },
+  {
+    "id": "XK-DEMO-004",
+    "code": "VT-004",
+    "name": "Dây curoa",
+    "quantity": 4,
+    "handover": "Trần Văn Thắng",
+    "recipient": "Tổ sửa chữa",
+    "plate": "51C-456.72",
+    "date": "2026-12-08",
+    "note": "Thay dây curoa"
+  },
+  {
+    "id": "XK-DEMO-005",
+    "code": "VT-005",
+    "name": "Má phanh xe tải",
+    "quantity": 2,
+    "handover": "Lê Quang Hùng",
+    "recipient": "Tổ sửa chữa",
+    "plate": "51D-802.11",
+    "date": "2026-12-09",
+    "note": "Kiểm tra hệ thống phanh"
+  },
+  {
+    "id": "XK-DEMO-006",
+    "code": "VT-006",
+    "name": "Ắc quy 12V",
+    "quantity": 2,
+    "handover": "Lê Quang Hùng",
+    "recipient": "Tổ sửa chữa",
+    "plate": "50H-773.20",
+    "date": "2026-12-10",
+    "note": "Thay ắc quy"
+  },
+  {
+    "id": "XK-DEMO-007",
+    "code": "VT-007",
+    "name": "Bóng đèn pha",
+    "quantity": 6,
+    "handover": "Nguyễn Hữu Tài",
+    "recipient": "Tổ điện",
+    "plate": "51C-620.33",
+    "date": "2026-12-11",
+    "note": "Thay bóng đèn"
+  },
+  {
+    "id": "XK-DEMO-008",
+    "code": "VT-008",
+    "name": "Dây tăng đơ",
+    "quantity": 10,
+    "handover": "Trần Văn Thắng",
+    "recipient": "Tổ vận tải",
+    "plate": "74C-042.44",
+    "date": "2026-12-12",
+    "note": "Cấp dây tăng đơ"
+  }
+]

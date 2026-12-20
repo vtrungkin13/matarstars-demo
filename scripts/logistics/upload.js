@@ -1,9 +1,4 @@
 // Extracted from the original app.js; classic-script globals are intentionally shared.
-const uploadFileRows = [
-    { file: "Mau_don_hang_demo.xlsx", batch: "BATCH-DEMO-001" },
-    { file: "Danh_sach_don_demo.xlsx", batch: "BATCH-DEMO-002" }
-];
-
 async function renderUploadModule() {
     const orderColumns = ["id_excel", "id_don_tong", "id_don_hang", "cung_duong", "bien_so_xe", "ma_lenh", "muc_dich_chuyen_di", "ten_khach_hang", "loai_khach_hang", "ngay_du_kien_lay_hang", "tong_doanh_thu", "tong_phu_phi", "tien_lai", "tien_hoa_hong", "tien_vat", "ten_thau_phu", "loai_don"];
     const fileRows = uploadFileRows.map(r => `<tr><td>${mdmSafe(r.file)}</td><td>${mdmSafe(r.batch)}</td></tr>`).join("");

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "NK-DEMO-001",
+    "code": "VT-001",
+    "name": "Lốp xe tải 11R22.5",
+    "quantity": 20,
+    "supplier": "Công ty Lốp Việt",
+    "receiver": "Trần Văn Thắng",
+    "date": "2026-12-03",
+    "note": "Nhập bổ sung",
+    "price": 3200000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-002",
+    "code": "VT-002",
+    "name": "Dầu động cơ 15W-40",
+    "quantity": 30,
+    "supplier": "Phụ tùng Minh Phát",
+    "receiver": "Nguyễn Hữu Tài",
+    "date": "2026-12-04",
+    "note": "Nhập kho định kỳ",
+    "price": 850000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-003",
+    "code": "VT-003",
+    "name": "Lọc dầu động cơ",
+    "quantity": 40,
+    "supplier": "Phụ tùng Minh Phát",
+    "receiver": "Nguyễn Hữu Tài",
+    "date": "2026-12-05",
+    "note": "Vật tư bảo dưỡng",
+    "price": 185000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-004",
+    "code": "VT-004",
+    "name": "Dây curoa",
+    "quantity": 15,
+    "supplier": "Cơ khí Hòa Bình",
+    "receiver": "Trần Văn Thắng",
+    "date": "2026-12-06",
+    "note": "Nhập theo kế hoạch",
+    "price": 420000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-005",
+    "code": "VT-005",
+    "name": "Má phanh xe tải",
+    "quantity": 12,
+    "supplier": "Công ty Cơ khí An Phú",
+    "receiver": "Lê Quang Hùng",
+    "date": "2026-12-07",
+    "note": "Bộ má phanh",
+    "price": 1250000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-006",
+    "code": "VT-006",
+    "name": "Ắc quy 12V",
+    "quantity": 8,
+    "supplier": "Điện ô tô Thành Công",
+    "receiver": "Lê Quang Hùng",
+    "date": "2026-12-08",
+    "note": "Ắc quy thay thế",
+    "price": 2150000,
+    "vat": 10
+  },
+  {
+    "id": "NK-DEMO-007",
+    "code": "VT-007",
+    "name": "Bóng đèn pha",
+    "quantity": 25,
+    "supplier": "Thiết bị xe Việt",
+    "receiver": "Nguyễn Hữu Tài",
+    "date": "2026-12-09",
+    "note": "Bóng đèn 24V",
+    "price": 160000,
+    "vat": 8
+  },
+  {
+    "id": "NK-DEMO-008",
+    "code": "VT-008",
+    "name": "Dây tăng đơ",
+    "quantity": 50,
+    "supplier": "Vật tư vận tải Miền Nam",
+    "receiver": "Trần Văn Thắng",
+    "date": "2026-12-10",
+    "note": "Nhập lô dây tăng đơ",
+    "price": 95000,
+    "vat": 8
+  }
+]

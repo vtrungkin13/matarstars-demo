@@ -4,7 +4,7 @@ async function renderReports(page) {
     const rows = orders;
     const total = rows.reduce((sum, order) => sum + order.amount, 0);
     const template = await loadPageTemplate("reports/reports");
-    const chartBars = [42, 58, 51, 72, 64, 86].map((value, index) => `<div class="bar-wrap"><div class="bar" style="height:${value}%"></div><span class="bar-label">T${index + 1}</span></div>`).join("");
+    const chartBars = reportChartBars.map((value, index) => `<div class="bar-wrap"><div class="bar" style="height:${value}%"></div><span class="bar-label">T${index + 1}</span></div>`).join("");
     const tableRows = rows.map(order => `<tr><td><span class="primary-cell">${order.id}</span></td><td>${order.customer}</td><td>${order.date}</td><td>${money(order.amount)}</td><td><span class="status ${statusClass(order.status)}">${order.status}</span></td></tr>`).join("");
     const pageHtml = template.replace("{{totalTitle}}", debt ? "Tổng công nợ" : "Tổng doanh thu").replace("{{totalValue}}", money(debt ? total * .28 : total))
         .replace("{{orderCount}}", String(rows.length)).replace("{{thirdTitle}}", debt ? "Đã thu" : "Đơn hoàn thành")

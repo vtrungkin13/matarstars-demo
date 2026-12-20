@@ -1,9 +1,4 @@
 // Extracted from the original app.js; classic-script globals are intentionally shared.
-const excelImportFiles = [
-    { file: "Excel_2020_model_demo.xlsx", batch: "EX20-DEMO-001", created: "2026-12-10", format: "Excel 2020" },
-    { file: "Excel_2019_revenue_demo.xlsx", batch: "EX19-DEMO-001", created: "2026-12-11", format: "Excel 2019" }
-];
-
 
 async function renderExcelImport() {
     const orderColumns = ["id_excel", "id_don_tong", "id_don_hang", "cung_duong", "bien_so_xe", "ma_lenh", "muc_dich_chuyen_di", "ten_khach_hang", "loai_khach_hang", "ngay_du_kien_lay_hang", "tong_doanh_thu", "tong_phu_phi", "tien_lai", "tien_hoa_hong", "tien_vat", "ten_thau_phu", "loai_don"];
